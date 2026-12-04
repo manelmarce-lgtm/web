@@ -1,389 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Passive Voice Practice App</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font for calm, high-readability typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    .fade-in {
-      animation: fadeIn 0.25s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Passive Voice Practice App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17231f;--green:#163d32;--paper:#fff;--mist:#f1f3f0;--line:#d5dad6;--soft:#56635e;--gold:#a8853f;--red:#8c2f39;
+--serif:"Lora",Georgia,serif;--sans:"Source Sans 3","Source Sans Pro",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 var(--sans);color:var(--ink);background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+.hidden{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:-.01em}
+h2{font-size:1.7rem}h3{font-size:1.35rem}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{background:var(--green);color:#fff;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
+.brand{font:500 1.5rem var(--serif);color:#fff}
+nav{display:flex;gap:1.75rem}
+.nav-btn{color:#d3ddd8;padding:.5rem 0;border-bottom:2px solid transparent}
+.nav-btn:hover{color:#fff}
+.nav-btn[aria-current]{color:#fff;border-color:var(--gold)}
+#nav-mistake-badge{margin-left:.35rem;font-size:.85rem;color:#e8cf95}
+main.wrap{flex:1;padding-top:3.5rem;padding-bottom:4rem}
+.lead{font-size:1.2rem;color:var(--soft);max-width:36rem;margin-top:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.5rem}
+.actions.end{justify-content:flex-end}.actions.between{justify-content:space-between}
+.btn{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:3px;padding:.7rem 1.4rem;font-weight:600}
+.btn:hover:not(:disabled){background:#0e2b23}
+.btn.ghost{background:none;color:var(--green)}.btn.ghost:hover{background:var(--mist)}
+.btn.danger{background:var(--red);border-color:var(--red)}.btn.danger:hover{background:#70232d}
+.btn:disabled{opacity:.4}
+.link{color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold);padding:.5rem 0}
+/* portada: la transformación activa → pasiva */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.demo{background:var(--mist);padding:2.25rem;font:400 1.7rem/1.4 var(--serif)}
+.demo p+p{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.demo small{display:block;font:400 .95rem var(--sans);color:var(--soft)}
+.s,.o,.v{border-bottom:3px solid}.s{border-color:var(--gold)}.o{border-color:var(--green)}.v{border-color:var(--red)}
+.key{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.75rem;font:400 .9rem var(--sans)}
+.block{margin-top:4.5rem}
+.block>h2{margin-bottom:1rem}
+.modes{border-top:1px solid var(--ink)}
+.modes button{display:grid;grid-template-columns:16rem 1fr auto;gap:1rem;align-items:baseline;width:100%;text-align:left;padding:1.25rem .5rem;border-bottom:1px solid var(--line)}
+.modes button:hover{background:var(--mist)}
+.modes strong{font:500 1.45rem var(--serif)}
+.modes span{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.5rem;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:500 2.75rem/1.1 var(--serif);color:var(--green)}
+.stats span{color:var(--soft);font-size:.95rem}
+/* learn */
+.learn{display:grid;grid-template-columns:15rem 1fr;gap:3.5rem;margin-top:2.5rem;align-items:start}
+.toc{list-style:none;position:sticky;top:1.5rem;border-top:1px solid var(--ink)}
+.toc button{width:100%;text-align:left;padding:.65rem 0;border-bottom:1px solid var(--line);line-height:1.35}
+.toc button:hover{color:var(--red)}
+.lesson{max-width:40rem;padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.lesson h2{margin-bottom:.9rem}
+.lesson div{line-height:1.85}
+.lesson strong{font-weight:600;color:var(--green)}
+mark{background:linear-gradient(transparent 62%,#eadcb8 62%);color:inherit}
+/* ejercicios */
+.modebar{display:flex;flex-wrap:wrap;gap:.25rem 2rem;border-bottom:1px solid var(--line);margin-top:2rem}
+.mode-btn{padding:.75rem 0;border-bottom:3px solid transparent;color:var(--soft)}
+.mode-btn[aria-pressed="true"]{color:var(--ink);border-color:var(--gold);font-weight:600}
+.scoreline{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:.75rem}
+#game-stage{max-width:48rem;margin:2.5rem auto 0}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--soft);font-size:.95rem}
+.tags{display:flex;gap:1.25rem;font-style:italic}
+.bar{height:3px;background:var(--line);margin-top:.5rem}
+.bar i{display:block;height:100%;background:var(--green)}
+.sentence{font:400 clamp(1.6rem,4vw,2.1rem)/1.4 var(--serif);margin:2rem 0}
+.gap{display:inline-block;width:4.5em;border-bottom:2px solid var(--ink)}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+fieldset{border:0;min-width:0}legend{font-weight:600;margin-bottom:.75rem}
+fieldset .choice{display:block;width:100%;margin-bottom:.6rem}
+.choice{border:1px solid var(--line);border-radius:3px;padding:.8rem 1rem;text-align:left}
+.choice:hover:not(:disabled){border-color:var(--green);background:var(--mist)}
+.choice.picked{border-color:var(--green);box-shadow:inset 4px 0 var(--green);background:var(--mist)}
+.choice.right{border-color:var(--green);background:#e3eee8;font-weight:600}.choice.right::after{content:" ✓"}
+.choice.wrong{border-color:var(--red);background:#f6e8e9}.choice.wrong::after{content:" ✗"}
+.choice.dim{color:#7c8782}
+label{display:block;font-weight:600;margin-bottom:.5rem}
+.answer{display:flex;gap:.75rem}
+input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--ink);padding:.5rem 0;font:400 1.3rem var(--serif);background:none;border-radius:0}
+.reveal{background:var(--mist);padding:.75rem 1rem}
+.feedback{margin-top:2rem;padding:1.5rem;background:var(--mist);border-top:3px solid var(--green)}
+.feedback.no{border-color:var(--red)}.feedback.no h3{color:var(--red)}
+dt{font-weight:600;margin-top:.9rem}dd{max-width:40rem}
+.rule{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.done{text-align:center}.done .actions{justify-content:center}.big{font:500 4rem var(--serif);color:var(--green)}
+/* progreso */
+.row{display:grid;grid-template-columns:1fr auto;padding:1rem 0;border-bottom:1px solid var(--line)}
+.row .bar{grid-column:1/-1}
+.mistake{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.prompt{font:500 1.4rem/1.4 var(--serif)}
+.bad{color:var(--red)}.good{color:var(--green);font-weight:600}
+.empty{color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:1.25rem;padding-bottom:1.25rem}
+dialog{margin:auto;border:0;border-top:3px solid var(--gold);padding:1.75rem;max-width:26rem;width:calc(100% - 2rem);color:var(--ink)}
+dialog::backdrop{background:rgba(14,43,35,.6)}
+@media(max-width:760px){
+ header .wrap{justify-content:center;min-height:3.75rem}
+ .brand{font-size:1.3rem}
+ nav{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--green);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+ .nav-btn{padding:.9rem 0 .75rem;border:0;font-size:.95rem}
+ .nav-btn[aria-current]{background:#0e2b23;font-weight:600}
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
+ main.wrap{padding-top:2rem;padding-bottom:2.5rem}
+ .hero,.learn,.two{grid-template-columns:1fr;gap:2rem}
+ .demo{font-size:1.4rem;padding:1.5rem}
+ .block{margin-top:3rem}
+ .hero .actions .btn{flex:1}
+ .modes button{grid-template-columns:1fr auto;gap:.15rem 1rem}
+ .modes button span:first-of-type{grid-row:2;grid-column:1/-1}
+ .modes strong+span+span{grid-row:1;grid-column:2}
+ .toc{position:static}
+ .modebar{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+ .mode-btn{text-align:left}
+ .options{grid-template-columns:1fr}
+ .answer{flex-direction:column}
+ input{flex:none;width:100%}
+ .stats b{font-size:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+<body>
+<header><div class="wrap">
+  <button class="brand" onclick="navigateTo('home')" id="nav-app-title">Passive Voice Practice App</button>
+  <nav aria-label="Main navigation">
+    <button class="nav-btn" id="nav-btn-home" onclick="navigateTo('home')">Home</button>
+    <button class="nav-btn" id="nav-btn-learn" onclick="navigateTo('learn')">Learn</button>
+    <button class="nav-btn" id="nav-btn-minigames" onclick="navigateTo('minigames')">Practice</button>
+    <button class="nav-btn" id="nav-btn-progress" onclick="navigateTo('progress')">Progress<span id="nav-mistake-badge" class="hidden">0</span></button>
+  </nav>
+</div></header>
 
-  <!-- ===================================================================== -->
-  <!-- TOP NAVIGATION BAR (4 VIEWS + ALWAYS-VISIBLE RESET BUTTON)            -->
-  <!-- ===================================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm overflow-x-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
-
-        <!-- Brand & Case Badge -->
-        <div class="flex items-center justify-between gap-3 shrink-0">
-          <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-indigo-700 transition shrink-0">
-              EN
-            </div>
-            <div>
-              <span id="nav-app-title" class="block font-bold text-slate-900 text-sm sm:text-base leading-tight whitespace-nowrap">
-                Passive Voice Practice App
-              </span>
-              <span id="nav-app-subtitle" class="block text-xs text-slate-500 font-medium whitespace-nowrap">
-                Case 13 · Present &amp; Past Passive
-              </span>
-            </div>
-          </button>
-
-          <!-- Mobile Reset Button -->
-          <button onclick="openResetModal()" class="lg:hidden px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition shrink-0 whitespace-nowrap">
-            Reset
-          </button>
+<main class="wrap">
+  <section id="view-home" class="view-section">
+    <div class="hero">
+      <div>
+        <h1>The English passive voice</h1>
+        <p class="lead">Learn how present and past passive sentences are built, then practise with 14 examples and instant feedback.</p>
+        <div class="actions">
+          <button class="btn" onclick="navigateTo('learn')">Start learning</button>
+          <button class="btn ghost" onclick="navigateTo('minigames')">Practise now</button>
         </div>
+      </div>
+      <figure class="demo">
+        <p><small>Active</small><span class="s">David</span> <span class="v">designs</span> <span class="o">the interface</span>.</p>
+        <p><small>Passive</small><span class="o">The interface</span> <span class="v">is designed</span> by <span class="s">David</span>.</p>
+        <figcaption class="key"><span class="s">Who does it</span><span class="v">Verb</span><span class="o">What receives it</span></figcaption>
+      </figure>
+    </div>
 
-        <!-- 4 Main Navigation Tabs -->
-        <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 shrink-0" aria-label="Main Navigation">
-          <button onclick="navigateTo('home')" id="nav-btn-home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
-            Home
-          </button>
-          <button onclick="navigateTo('learn')" id="nav-btn-learn" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
-            Learn
-          </button>
-          <button onclick="navigateTo('minigames')" id="nav-btn-minigames" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
-            Minigames
-          </button>
-          <button onclick="navigateTo('progress')" id="nav-btn-progress" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap flex items-center gap-1.5">
-            <span>Progress</span>
-            <span id="nav-mistake-badge" class="hidden px-1.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0</span>
-          </button>
-        </nav>
-
-        <!-- Desktop Score Pill & Always-Visible Reset Button -->
-        <div class="hidden lg:flex items-center gap-3 shrink-0">
-          <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 whitespace-nowrap">
-            <span>Score: <strong id="header-score" class="text-indigo-700">0</strong></span>
-            <span class="text-slate-300">|</span>
-            <span>Answered: <strong id="header-answered" class="text-slate-800">0</strong></span>
-            <span class="text-slate-300">|</span>
-            <span>Accuracy: <strong id="header-accuracy" class="text-emerald-700">0%</strong></span>
-          </div>
-          <button onclick="openResetModal()" class="px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition whitespace-nowrap">
-            Restart / Reset Progress
-          </button>
-        </div>
-
+    <div class="block">
+      <h2>Ways to practise</h2>
+      <div class="modes">
+        <button onclick="startGameFromHome('detective')"><strong>Passive Detective</strong><span>Identify the tense and the sentence pattern.</span><span>14 sentences</span></button>
+        <button onclick="startGameFromHome('transformation')"><strong>Active to Passive</strong><span>Rewrite active sentences in the passive.</span><span>5 sentences</span></button>
+        <button onclick="startGameFromHome('form')"><strong>Passive Form</strong><span>Choose the right form, including negatives and questions.</span><span>9 sentences</span></button>
+        <button onclick="startGameFromHome('random')"><strong>Random Mix</strong><span>Rewriting and form exercises in random order.</span><span>14 sentences</span></button>
       </div>
     </div>
-  </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT AREA                                                     -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-    <!-- =================================================================== -->
-    <!-- VIEW 1: HOME                                                        -->
-    <!-- =================================================================== -->
-    <section id="view-home" class="view-section fade-in space-y-8">
-      <!-- Hero Banner -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 relative overflow-hidden">
-        <div class="absolute -top-16 -right-16 w-64 h-64 bg-indigo-50 rounded-full opacity-70 pointer-events-none"></div>
-        <div class="relative z-10 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2 mb-4">
-            <span id="home-badge-subtitle" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold uppercase tracking-wider">
-              Case 13 · Present &amp; Past Passive
-            </span>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
-              14 Items &middot; Local Storage
-            </span>
-          </div>
-          <h1 id="home-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-            Passive Voice Practice App
-          </h1>
-          <p id="home-subtitle" class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
-            Learn and Practice English Passive Voice
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <button onclick="navigateTo('learn')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
-              Learn
-            </button>
-            <button onclick="navigateTo('minigames')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
-              Minigames
-            </button>
-            <button onclick="navigateTo('progress')" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm transition">
-              Progress
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Stats Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Score</span>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="home-stat-correct" class="text-3xl font-extrabold text-indigo-600">0</span>
-            <span class="text-sm text-slate-500">/ <span id="home-stat-attempts">0</span> answered</span>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed Items</span>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="home-stat-mastered" class="text-3xl font-extrabold text-emerald-600">0</span>
-            <span class="text-sm text-slate-500">/ 14 items</span>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Missed Items</span>
-          <div class="mt-2 flex items-baseline gap-2">
-            <span id="home-stat-mistakes" class="text-3xl font-extrabold text-amber-600">0</span>
-            <span class="text-sm text-slate-500">to retry</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Practice Modes Overview Cards -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-bold text-slate-900">Practice Modes</h2>
-          <button onclick="navigateTo('minigames')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700">
-            Open Minigames &rarr;
-          </button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button onclick="startGameFromHome('detective')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-sky-400 hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold mb-3">14 Cases</span>
-              <h3 class="font-bold text-slate-900 mb-1">Passive Detective</h3>
-              <p class="text-xs text-slate-500">Identify the passive tense and sentence pattern.</p>
-            </div>
-            <span class="mt-4 text-xs font-semibold text-sky-700">Start &rarr;</span>
-          </button>
-
-          <button onclick="startGameFromHome('transformation')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-400 hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">5 Items</span>
-              <h3 class="font-bold text-slate-900 mb-1">Active &rarr; Passive</h3>
-              <p class="text-xs text-slate-500">Active-to-passive transformations (Present &amp; Past).</p>
-            </div>
-            <span class="mt-4 text-xs font-semibold text-indigo-600">Start &rarr;</span>
-          </button>
-
-          <button onclick="startGameFromHome('form')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-amber-400 hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold mb-3">9 Items</span>
-              <h3 class="font-bold text-slate-900 mb-1">Passive Form</h3>
-              <p class="text-xs text-slate-500">Present and past passive forms, negatives &amp; questions.</p>
-            </div>
-            <span class="mt-4 text-xs font-semibold text-amber-700">Start &rarr;</span>
-          </button>
-
-          <button onclick="startGameFromHome('random')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">14 Items · Shuffled</span>
-              <h3 class="font-bold text-slate-900 mb-1">Random Mix</h3>
-              <p class="text-xs text-slate-500">Randomized order across transformations and passive forms.</p>
-            </div>
-            <span class="mt-4 text-xs font-semibold text-emerald-600">Start &rarr;</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 2: LEARN (5 EDITABLE PLACEHOLDER SLOTS)                        -->
-    <!-- =================================================================== -->
-    <section id="view-learn" class="view-section hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Learn</h1>
-          <p class="text-xs text-slate-500 mt-1">5 study guides &middot; 14 practice items</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button id="btn-toggle-edit-learn" onclick="toggleLearnEditMode()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-            Edit Placeholders
-          </button>
-          <button onclick="navigateTo('minigames')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
-            Minigames &rarr;
-          </button>
-        </div>
-      </div>
-
-      <div id="learn-sections-container" class="space-y-4">
-        <!-- Dynamically populated by renderLearnView() -->
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 3: MINIGAMES                                                   -->
-    <!-- =================================================================== -->
-    <section id="view-minigames" class="view-section hidden fade-in space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Minigames</h1>
-          <p class="text-xs text-slate-500 mt-1">14 items &middot; Immediate feedback &amp; rule check</p>
-        </div>
-
-        <!-- Live Score & Answered Counter -->
-        <div class="flex flex-wrap items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold">
-          <span>Score: <strong id="game-live-score" class="text-indigo-700">0</strong></span>
-          <span class="text-slate-300">|</span>
-          <span>Answered: <strong id="game-live-answered" class="text-slate-900">0</strong></span>
-          <span class="text-slate-300">|</span>
-          <button onclick="restartCurrentSession()" class="text-xs font-semibold text-amber-700 hover:text-amber-900 underline">
-            Restart Session
-          </button>
-        </div>
-      </div>
-
-      <!-- Mode Filter Tabs -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <button onclick="setModeFilter('detective')" id="mode-btn-detective" class="mode-btn p-3 rounded-xl border text-left transition">
-          <div class="font-bold text-sm">Passive Detective</div>
-          <div class="text-xs opacity-75">Tense &amp; pattern check</div>
-        </button>
-        <button onclick="setModeFilter('transformation')" id="mode-btn-transformation" class="mode-btn p-3 rounded-xl border text-left transition">
-          <div class="font-bold text-sm">Active &rarr; Passive (5)</div>
-          <div class="text-xs opacity-75">Items 1–5</div>
-        </button>
-        <button onclick="setModeFilter('form')" id="mode-btn-form" class="mode-btn p-3 rounded-xl border text-left transition">
-          <div class="font-bold text-sm">Passive Form (9)</div>
-          <div class="text-xs opacity-75">Items 6–14</div>
-        </button>
-        <button onclick="setModeFilter('random')" id="mode-btn-random" class="mode-btn p-3 rounded-xl border text-left transition">
-          <div class="font-bold text-sm">Random Mix (14)</div>
-          <div class="text-xs opacity-75">Shuffled challenge</div>
-        </button>
-      </div>
-
-      <!-- Active Game Stage -->
-      <div id="game-stage" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 min-h-[380px]">
-        <!-- Active item renders here -->
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 4: PROGRESS                                                    -->
-    <!-- =================================================================== -->
-    <section id="view-progress" class="view-section hidden fade-in space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Progress</h1>
-          <p class="text-xs text-slate-500 mt-1">Stored locally in browser &middot; No account required</p>
-        </div>
-        <button onclick="openResetModal()" class="px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition self-start sm:self-auto">
-          Restart All Progress
-        </button>
-      </div>
-
-      <!-- Score, Accuracy & Progress Bar Across All 14 Items -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Overall Score &amp; Accuracy</h2>
-            <p class="text-xs text-slate-500 mt-0.5"><span id="prog-completed-count">0</span> of 14 items completed</p>
-          </div>
-          <div class="flex items-center gap-6">
-            <div class="text-center">
-              <span id="prog-correct" class="block text-2xl font-extrabold text-indigo-600">0</span>
-              <span class="text-xs text-slate-500 font-medium">Score</span>
-            </div>
-            <div class="text-center">
-              <span id="prog-attempts" class="block text-2xl font-extrabold text-slate-700">0</span>
-              <span class="text-xs text-slate-500 font-medium">Answered</span>
-            </div>
-            <div class="text-center">
-              <span id="prog-accuracy" class="block text-2xl font-extrabold text-emerald-600">0%</span>
-              <span class="text-xs text-slate-500 font-medium">Accuracy</span>
-            </div>
-          </div>
-        </div>
-        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="prog-overall-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Breakdown: Present Passive vs Past Passive -->
-      <div>
-        <h2 class="text-lg font-bold text-slate-900 mb-3">By Tense: Present Passive vs. Past Passive</h2>
-        <div id="prog-tense-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Populated by renderProgressView() -->
-        </div>
-      </div>
-
-      <!-- Breakdown: By Exercise Type -->
-      <div>
-        <h2 class="text-lg font-bold text-slate-900 mb-3">By Exercise Type</h2>
-        <div id="prog-category-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Populated by renderProgressView() -->
-        </div>
-      </div>
-
-      <!-- Missed Items to Retry -->
-      <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Missed Items to Retry</h2>
-            <p class="text-xs text-slate-500 mt-0.5"><span id="prog-missed-count">0</span> saved</p>
-          </div>
-          <button id="btn-clear-mistakes" onclick="clearAllMistakes()" class="hidden px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition self-start sm:self-auto">
-            Clear Missed Items
-          </button>
-        </div>
-        <div id="mistakes-list-container" class="space-y-4">
-          <!-- Populated by renderProgressView() -->
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- FOOTER                                                                -->
-  <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span id="footer-title">Passive Voice Practice App</span>
-      <span id="footer-subtitle">Case 13 · Present &amp; Past Passive</span>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- CUSTOM RESET CONFIRMATION MODAL (No browser alert/confirm)            -->
-  <!-- ===================================================================== -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
-      <h3 class="text-lg font-bold text-slate-900 mb-2">Restart All Progress?</h3>
-      <p class="text-sm text-slate-600 mb-6">
-        Score, completed items, and missed items will be reset to zero.
-      </p>
-      <div class="flex justify-end gap-3">
-        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition">
-          Cancel
-        </button>
-        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition">
-          Restart All Progress
-        </button>
+    <div class="block">
+      <h2>Your progress so far</h2>
+      <div class="stats">
+        <div><b id="home-stat-correct">0</b><span>correct of <span id="home-stat-attempts">0</span> answered</span></div>
+        <div><b id="home-stat-mastered">0</b><span>of 14 sentences completed</span></div>
+        <div><b id="home-stat-mistakes">0</b><span>mistakes to review</span></div>
       </div>
     </div>
+  </section>
+
+  <section id="view-learn" class="view-section hidden">
+    <h1>Learn</h1>
+    <p class="lead">Five short guides to read before you practise.</p>
+    <div class="learn">
+      <ol class="toc" id="learn-index"></ol>
+      <div>
+        <div id="learn-sections-container"></div>
+        <button class="btn" onclick="navigateTo('minigames')">Practise now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-minigames" class="view-section hidden">
+    <h1>Practice</h1>
+    <div class="modebar">
+      <button class="mode-btn" id="mode-btn-detective" onclick="setModeFilter('detective')">Passive Detective</button>
+      <button class="mode-btn" id="mode-btn-transformation" onclick="setModeFilter('transformation')">Active to Passive</button>
+      <button class="mode-btn" id="mode-btn-form" onclick="setModeFilter('form')">Passive Form</button>
+      <button class="mode-btn" id="mode-btn-random" onclick="setModeFilter('random')">Random Mix</button>
+    </div>
+    <div class="scoreline">
+      <span>Score: <strong id="game-live-score">0</strong></span>
+      <span>Answered: <strong id="game-live-answered">0</strong></span>
+      <button class="link" onclick="restartCurrentSession()">Restart session</button>
+    </div>
+    <div id="game-stage"></div>
+  </section>
+
+  <section id="view-progress" class="view-section hidden">
+    <h1>Progress</h1>
+    <p class="lead">Saved in this browser. No account needed.</p>
+    <div class="block">
+      <div class="stats">
+        <div><b id="prog-correct">0</b><span>correct</span></div>
+        <div><b id="prog-attempts">0</b><span>answered</span></div>
+        <div><b id="prog-accuracy">0%</b><span>accuracy</span></div>
+      </div>
+      <div class="bar"><i id="prog-overall-bar" style="width:0"></i></div>
+      <p><span id="prog-completed-count">0</span> of 14 sentences completed</p>
+    </div>
+    <div class="block"><h2>By tense</h2><div id="prog-tense-grid"></div></div>
+    <div class="block"><h2>By exercise type</h2><div id="prog-category-grid"></div></div>
+    <div class="block">
+      <h2>Mistakes to review (<span id="prog-missed-count">0</span>)</h2>
+      <div id="mistakes-list-container"></div>
+      <button id="btn-clear-mistakes" class="link hidden" onclick="clearAllMistakes()">Clear all mistakes</button>
+    </div>
+    <div class="actions"><button class="btn ghost" onclick="openResetModal()">Reset all progress</button></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span id="footer-title">Passive Voice Practice App</span><span>Case 13: Present and Past Passive</span></div></footer>
+
+<dialog id="reset-modal" aria-labelledby="reset-title">
+  <h3 id="reset-title">Reset all progress?</h3>
+  <p>Your score, completed sentences and saved mistakes will be deleted.</p>
+  <div class="actions end">
+    <button class="btn ghost" onclick="closeResetModal()">Cancel</button>
+    <button class="btn danger" onclick="confirmResetProgress()">Reset progress</button>
   </div>
+</dialog>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
-  <!-- ===================================================================== -->
   <script>
     /* =======================================================================
        1. CENTRAL CONFIGURATION OBJECT
@@ -396,27 +259,27 @@
         {
           id: "Basic Explanation",
           slotLabel: "1. General Passive Voice Explanation",
-          text: "The <strong class='text-indigo-700'>Passive Voice</strong> is used when the focus is on the <mark class='bg-amber-100 text-amber-900 px-1 rounded'>action or result</mark> rather than the subject performing it. It is formed with a form of <strong class='text-indigo-700'>'to be' + past participle</strong> ('is eaten', 'was written'). In a passive sentence, the grammatical subject <mark class='bg-amber-100 text-amber-900 px-1 rounded'>receives the action</mark> instead of doing it, and the agent is often omitted when it is <mark class='bg-amber-100 text-amber-900 px-1 rounded'>unknown, obvious, or unimportant</mark>. For regular verbs, the past participle ends in <strong class='text-slate-900'>'-ed'</strong>, while irregular verbs use their specific past participle form (such as 'written', 'built', 'sent', or 'taken')."
+          text: "The <strong>Passive Voice</strong> is used when the focus is on the <mark>action or result</mark> rather than the subject performing it. It is formed with a form of <strong>'to be' + past participle</strong> ('is eaten', 'was written'). In a passive sentence, the grammatical subject <mark>receives the action</mark> instead of doing it, and the agent is often omitted when it is <mark>unknown, obvious, or unimportant</mark>. For regular verbs, the past participle ends in <strong>'-ed'</strong>, while irregular verbs use their specific past participle form (such as 'written', 'built', 'sent', or 'taken')."
         },
         {
           id: "present-passive",
           slotLabel: "2. Present Passive Form",
-          text: "The <strong class='text-indigo-700'>Present Passive</strong> is used for habits, general truths, processes, or facts in the present when the focus is on the action.<br><strong>Affirmative:</strong> [Subject] + <strong class='text-indigo-700'>[am/is/are]</strong> + <strong class='text-indigo-700'>[past participle]</strong> (+ by + [agent]). Ex.: 'The repository is updated every afternoon.'<br><strong>Negative:</strong> [Subject] + <strong class='text-indigo-700'>[am not / isn't / aren't]</strong> + <strong class='text-indigo-700'>[past participle]</strong>. Ex.: 'Unreviewed pull requests aren't merged into main.'<br><strong>Questions:</strong> <strong class='text-indigo-700'>[Am/Is/Are]</strong> + [subject] + <strong class='text-indigo-700'>[past participle]</strong>? (or [Wh-word] + [am/is/are] + [subject] + [past participle]?). Ex.: 'Are all edge cases checked before release?'"
+          text: "The <strong>Present Passive</strong> is used for habits, general truths, processes, or facts in the present when the focus is on the action.<br><strong>Affirmative:</strong> [Subject] + <strong>[am/is/are]</strong> + <strong>[past participle]</strong> (+ by + [agent]). Ex.: 'The repository is updated every afternoon.'<br><strong>Negative:</strong> [Subject] + <strong>[am not / isn't / aren't]</strong> + <strong>[past participle]</strong>. Ex.: 'Unreviewed pull requests aren't merged into main.'<br><strong>Questions:</strong> <strong>[Am/Is/Are]</strong> + [subject] + <strong>[past participle]</strong>? (or [Wh-word] + [am/is/are] + [subject] + [past participle]?). Ex.: 'Are all edge cases checked before release?'"
         },
         {
           id: "past-passive",
           slotLabel: "3. Past Passive Form",
-          text: "The <strong class='text-indigo-700'>Past Passive</strong> is used for completed actions or events in the past when the action or outcome matters more than who performed it.<br><strong>Affirmative:</strong> [Subject] + <strong class='text-indigo-700'>[was/were]</strong> + <strong class='text-indigo-700'>[past participle]</strong> (+ by + [agent]). Ex.: 'The prototype was tested yesterday.'<br><strong>Negative:</strong> [Subject] + <strong class='text-indigo-700'>[wasn't / weren't]</strong> + <strong class='text-indigo-700'>[past participle]</strong>. Ex.: 'The refactor wasn't finished before the demo.'<br><strong>Questions:</strong> <strong class='text-indigo-700'>[Was/Were]</strong> + [subject] + <strong class='text-indigo-700'>[past participle]</strong>? (or [Wh-word] + [was/were] + [subject] + [past participle]?). Ex.: 'Were the handover notes sent on time?'"
+          text: "The <strong>Past Passive</strong> is used for completed actions or events in the past when the action or outcome matters more than who performed it.<br><strong>Affirmative:</strong> [Subject] + <strong>[was/were]</strong> + <strong>[past participle]</strong> (+ by + [agent]). Ex.: 'The prototype was tested yesterday.'<br><strong>Negative:</strong> [Subject] + <strong>[wasn't / weren't]</strong> + <strong>[past participle]</strong>. Ex.: 'The refactor wasn't finished before the demo.'<br><strong>Questions:</strong> <strong>[Was/Were]</strong> + [subject] + <strong>[past participle]</strong>? (or [Wh-word] + [was/were] + [subject] + [past participle]?). Ex.: 'Were the handover notes sent on time?'"
         },
         {
           id: "when-suitable",
           slotLabel: "4. When Passive Is Suitable",
-          text: "Passive voice is especially suitable when the doer of the action is <mark class='bg-amber-100 text-amber-900 px-1 rounded'>unknown, unimportant, or already clear</mark> from context, as well as in <strong class='text-indigo-700'>formal, technical, or scientific writing</strong> where processes and results take priority. Include <strong class='text-indigo-700'>'by + agent'</strong> only when naming who did the action adds useful information. For example: 'The experiment was conducted successfully' focuses on the experiment rather than the person who ran it."
+          text: "Passive voice is especially suitable when the doer of the action is <mark>unknown, unimportant, or already clear</mark> from context, as well as in <strong>formal, technical, or scientific writing</strong> where processes and results take priority. Include <strong>'by + agent'</strong> only when naming who did the action adds useful information. For example: 'The experiment was conducted successfully' focuses on the experiment rather than the person who ran it."
         },
         {
           id: "active-to-passive",
           slotLabel: "5. Active-to-Passive Transformation Guide",
-          text: "To transform an active sentence into passive voice, follow these steps:<br>1) Identify the <strong class='text-indigo-700'>subject, verb (and tense), and object</strong> in the active sentence.<br>2) Move the <strong class='text-indigo-700'>object</strong> of the active sentence to the <strong class='text-indigo-700'>subject position</strong> of the passive sentence.<br>3) Use <strong class='text-indigo-700'>'to be'</strong> in the same tense as the active verb ('am/is/are' for present, 'was/were' for past) + the <strong class='text-indigo-700'>past participle</strong> of the main verb (keeping negatives on 'to be' and inverting 'to be' before the subject in questions).<br>4) Add <strong class='text-indigo-700'>'by + agent'</strong> only if it adds relevant information.<br>For example: 'The teacher explains the lesson' becomes 'The lesson is explained by the teacher.'"
+          text: "To transform an active sentence into passive voice, follow these steps:<br>1) Identify the <strong>subject, verb (and tense), and object</strong> in the active sentence.<br>2) Move the <strong>object</strong> of the active sentence to the <strong>subject position</strong> of the passive sentence.<br>3) Use <strong>'to be'</strong> in the same tense as the active verb ('am/is/are' for present, 'was/were' for past) + the <strong>past participle</strong> of the main verb (keeping negatives on 'to be' and inverting 'to be' before the subject in questions).<br>4) Add <strong>'by + agent'</strong> only if it adds relevant information.<br>For example: 'The teacher explains the lesson' becomes 'The lesson is explained by the teacher.'"
         }
       ],
 
@@ -487,7 +350,7 @@
           category: "form",
           tense: "present",
           promptSentence: "New updates _____ (release) every month.",
-          options: ["are released", "are created", "are implemented"],
+          options: ["are released", "is released", "release"],
           correctOptionIndex: 0,
           correctVerbForm: "are released",
           verbFormFeedbackSlot: "The correct passive verb form is 'are released' because the subject 'New updates' is plural and the action happens regularly in the present tense.",
@@ -499,7 +362,7 @@
           category: "form",
           tense: "past",
           promptSentence: "The windows _____ (break) during the storm.",
-          options: ["were broken", "were sealed", "were closed"],
+          options: ["were broken", "was broken", "were broke"],
           correctOptionIndex: 0,
           correctVerbForm: "were broken",
           verbFormFeedbackSlot: "The correct passive verb form is 'were broken' because the subject 'The windows' is plural and the action happened in the past.",
@@ -511,7 +374,7 @@
           category: "form",
           tense: "present",
           promptSentence: "Are all security checks _______ (complete) before the app is updated?",
-          options: ["completed", "being completed", "completing"],
+          options: ["completed", "complete", "completing"],
           correctOptionIndex: 0,
           correctVerbForm: "completed",
           verbFormFeedbackSlot: "The correct participle here is 'completed' because 'Are all security checks' already provides the present passive auxiliary 'Are' before the plural subject.",
@@ -535,7 +398,7 @@
           category: "form",
           tense: "present",
           promptSentence: "Are students ________ (offer) enough guidance when they choose unfamiliar tools for their prototype?",
-          options: ["offered", "being offered", "offering"],
+          options: ["offered", "offer", "offering"],
           correctOptionIndex: 0,
           correctVerbForm: "offered",
           verbFormFeedbackSlot: "The correct participle here is 'offered' because 'Are students' already supplies the present passive auxiliary 'Are' before the plural subject.",
@@ -596,44 +459,19 @@
     /* =======================================================================
        2. BADGES & STYLING HELPERS
        ======================================================================= */
-    const TENSE_META = {
-      present: {
-        label: "Present Passive",
-        badge: "bg-sky-100 text-sky-800 border-sky-200",
-        bar: "bg-sky-500",
-        text: "text-sky-700"
-      },
-      past: {
-        label: "Past Passive",
-        badge: "bg-violet-100 text-violet-800 border-violet-200",
-        bar: "bg-violet-500",
-        text: "text-violet-700"
-      }
-    };
-
-    const CATEGORY_META = {
-      transformation: {
-        label: "Active → Passive",
-        badge: "bg-indigo-100 text-indigo-800 border-indigo-200",
-        bar: "bg-indigo-500",
-        text: "text-indigo-700"
-      },
-      form: {
-        label: "Passive Form",
-        badge: "bg-amber-100 text-amber-800 border-amber-200",
-        bar: "bg-amber-500",
-        text: "text-amber-700"
-      }
-    };
+    const TENSE_META = { present: { label: "Present Passive" }, past: { label: "Past Passive" } };
+    const CATEGORY_META = { transformation: { label: "Active → Passive" }, form: { label: "Passive Form" } };
 
     function getTenseBadgeHTML(tense) {
-      const m = TENSE_META[tense];
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${m.badge}">${m.label}</span>`;
+      return `<span class="tag">${TENSE_META[tense].label}</span>`;
     }
 
     function getCategoryBadgeHTML(category) {
-      const m = CATEGORY_META[category];
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${m.badge}">${m.label}</span>`;
+      return `<span class="tag">${CATEGORY_META[category].label}</span>`;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
     function getItemPromptText(item) {
@@ -643,20 +481,7 @@
     }
 
     function getRuleCheckHTML(item, panelId) {
-      return `
-        <div id="${panelId}" class="hidden mt-3 p-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm space-y-2 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-slate-900">Check the Rule</span>
-            <div class="flex items-center gap-1.5">
-              ${getTenseBadgeHTML(item.tense)}
-              ${getCategoryBadgeHTML(item.category)}
-            </div>
-          </div>
-          <p class="p-3 rounded-lg bg-slate-50 border border-dashed border-slate-300 text-slate-700">
-            ${item.ruleCheckSlot}
-          </p>
-        </div>
-      `;
+      return `<div id="${panelId}" class="rule hidden"><h4>The rule</h4><p>${item.ruleCheckSlot}</p></div>`;
     }
 
     function toggleRulePanel(panelId) {
@@ -679,8 +504,7 @@
     let progressState = loadState();
     let currentView = "home";
     let modeFilter = "detective"; // 'detective' | 'transformation' | 'form' | 'random'
-    let learnEditMode = false;
-
+    
     let sessionState = {
       items: [],
       index: 0,
@@ -780,8 +604,6 @@
       document.title = APP_CONTENT.appTitle;
       document.getElementById("nav-app-title").textContent = APP_CONTENT.appTitle;
       document.getElementById("footer-title").textContent = APP_CONTENT.appTitle;
-      document.getElementById("home-title").textContent = APP_CONTENT.appTitle;
-      document.getElementById("home-subtitle").textContent = APP_CONTENT.appSubtitle;
 
       renderLearnView();
       initSession(modeFilter);
@@ -793,25 +615,13 @@
       currentView = viewName;
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
       document.getElementById(`view-${viewName}`).classList.remove("hidden");
-
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.remove("bg-indigo-50", "text-indigo-700", "font-semibold");
-        btn.classList.add("text-slate-600", "hover:bg-slate-100");
-      });
-      const activeBtn = document.getElementById(`nav-btn-${viewName}`);
-      if (activeBtn) {
-        activeBtn.classList.add("bg-indigo-50", "text-indigo-700", "font-semibold");
-        activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
-      }
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.removeAttribute("aria-current"));
+      document.getElementById(`nav-btn-${viewName}`).setAttribute("aria-current", "page");
 
       if (viewName === "home") updateHomeStats();
-      if (viewName === "minigames") {
-        updateModeButtonsUI();
-        renderGameStage();
-      }
+      if (viewName === "minigames") { updateModeButtonsUI(); renderGameStage(); }
       if (viewName === "progress") renderProgressView();
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
     }
 
     function startGameFromHome(modeKey) {
@@ -824,10 +634,6 @@
       const acc = progressState.totalAttempts > 0
         ? Math.round((progressState.totalCorrect / progressState.totalAttempts) * 100)
         : 0;
-
-      document.getElementById("header-score").textContent = progressState.totalCorrect;
-      document.getElementById("header-answered").textContent = progressState.totalAttempts;
-      document.getElementById("header-accuracy").textContent = `${acc}%`;
 
       document.getElementById("game-live-score").textContent = sessionState.score;
       document.getElementById("game-live-answered").textContent = sessionState.answeredCount;
@@ -850,41 +656,14 @@
     }
 
     /* =======================================================================
-       5. LEARN VIEW (5 EDITABLE SECTIONS)
+       5. LEARN VIEW
        ======================================================================= */
-    function toggleLearnEditMode() {
-      learnEditMode = !learnEditMode;
-      const btn = document.getElementById("btn-toggle-edit-learn");
-      if (btn) {
-        btn.textContent = learnEditMode ? "Done Editing" : "Edit Placeholders";
-      }
-      renderLearnView();
-    }
-
-    function updateLearnSlotText(sectionId, newValue) {
-      const sec = APP_CONTENT.learnSections.find(s => s.id === sectionId);
-      if (sec) sec.text = newValue;
-    }
-
     function renderLearnView() {
-      const container = document.getElementById("learn-sections-container");
-      container.innerHTML = APP_CONTENT.learnSections.map(sec => `
-        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">${sec.slotLabel}</h2>
-            ${learnEditMode ? `<span class="text-xs font-semibold text-indigo-600">Editing</span>` : ""}
-          </div>
-          ${learnEditMode ? `
-            <textarea rows="4"
-              oninput="updateLearnSlotText('${sec.id}', this.value)"
-              class="w-full p-3.5 rounded-xl border border-indigo-300 bg-indigo-50/30 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${sec.text}</textarea>
-          ` : `
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
-              ${sec.text}
-            </div>
-          `}
-        </article>
-      `).join("");
+      const title = s => s.slotLabel.replace(/^\d+\.\s*/, "");
+      document.getElementById("learn-index").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
+        `<li><button type="button" onclick="document.getElementById('lesson-${i}').scrollIntoView()">${title(s)}</button></li>`).join("");
+      document.getElementById("learn-sections-container").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
+        `<article class="lesson" id="lesson-${i}"><h2>${title(s)}</h2><div>${s.text}</div></article>`).join("");
     }
 
     /* =======================================================================
@@ -926,15 +705,8 @@
     }
 
     function updateModeButtonsUI() {
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.classList.remove("bg-indigo-600", "text-white", "border-indigo-600", "shadow-sm");
-        btn.classList.add("bg-white", "text-slate-700", "border-slate-200", "hover:border-indigo-300");
-      });
-      const activeBtn = document.getElementById(`mode-btn-${modeFilter}`);
-      if (activeBtn) {
-        activeBtn.classList.add("bg-indigo-600", "text-white", "border-indigo-600", "shadow-sm");
-        activeBtn.classList.remove("bg-white", "text-slate-700", "border-slate-200", "hover:border-indigo-300");
-      }
+      document.querySelectorAll(".mode-btn").forEach(btn =>
+        btn.setAttribute("aria-pressed", btn.id === `mode-btn-${modeFilter}`));
     }
 
     function renderGameStage() {
@@ -943,22 +715,14 @@
 
       if (sessionState.finished || total === 0) {
         stage.innerHTML = `
-          <div class="text-center py-8 max-w-md mx-auto space-y-4">
-            <div class="w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-extrabold mx-auto">
-              ${sessionState.score}/${total}
+          <div class="done">
+            <p class="big">${sessionState.score} / ${total}</p>
+            <h2>Session complete</h2>
+            <div class="actions">
+              <button class="btn" onclick="restartCurrentSession()">Restart session</button>
+              <button class="btn ghost" onclick="navigateTo('progress')">See progress</button>
             </div>
-            <h2 class="text-2xl font-bold text-slate-900">Session Complete</h2>
-            <p class="text-sm text-slate-600">Score: <strong>${sessionState.score}</strong> / <strong>${total}</strong></p>
-            <div class="flex justify-center gap-3 pt-2">
-              <button onclick="restartCurrentSession()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
-                Restart Session
-              </button>
-              <button onclick="navigateTo('progress')" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-                Progress
-              </button>
-            </div>
-          </div>
-        `;
+          </div>`;
         return;
       }
 
@@ -966,34 +730,15 @@
       const pct = Math.round((sessionState.index / total) * 100);
 
       stage.innerHTML = `
-        <div class="space-y-6">
-          <!-- Top Item Progress Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <div class="flex items-center gap-2">
-              <span class="font-semibold text-slate-500">Item ${sessionState.index + 1} of ${total}</span>
-              ${modeFilter === "detective" ? "" : getTenseBadgeHTML(item.tense)}
-              ${getCategoryBadgeHTML(item.category)}
-            </div>
-            <button onclick="restartCurrentSession()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
-              Restart Session
-            </button>
-          </div>
-
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-indigo-600 transition-all duration-300" style="width: ${pct}%"></div>
-          </div>
-
-          <!-- Item Interaction Area -->
-          ${
-            modeFilter === "detective"
-              ? renderDetectiveControls(item)
-              : (item.category === "transformation" ? renderTransformationControls(item) : renderChoiceControls(item))
-          }
-
-          <!-- Immediate Feedback Panel -->
-          ${sessionState.answeredCurrent ? renderFeedbackPanel(item) : ""}
+        <div class="meta">
+          <span>Sentence ${sessionState.index + 1} of ${total}</span>
+          <span class="tags">${modeFilter === "detective" ? "" : getTenseBadgeHTML(item.tense) + getCategoryBadgeHTML(item.category)}</span>
         </div>
-      `;
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        ${modeFilter === "detective"
+            ? renderDetectiveControls(item)
+            : (item.category === "transformation" ? renderTransformationControls(item) : renderChoiceControls(item))}
+        ${sessionState.answeredCurrent ? renderFeedbackPanel(item) : ""}`;
     }
 
     function getDetectiveSentence(item) {
@@ -1009,7 +754,8 @@
     function getDetectivePatternOptions(sentence) {
       const s = sentence.toLowerCase();
       const isQuestion = s.trim().endsWith("?");
-      const isNegative = /\b(not|n't|never)\b/.test(s);
+      const main = s.split(" because ")[0];
+      const isNegative = /\b(not|never)\b|n't\b|^no\b/.test(main);
       const hasAgent = /\bby\s+[a-z]+\b/.test(s);
 
       let correctLabel = "Affirmative passive (agent omitted)";
@@ -1040,88 +786,31 @@
       };
     }
 
+    function choiceClass(isRight, isPicked) {
+      if (!sessionState.answeredCurrent) return isPicked ? "choice picked" : "choice";
+      return isRight ? "choice right" : isPicked ? "choice wrong" : "choice dim";
+    }
+
     function renderDetectiveControls(item) {
-      const sentence = getDetectiveSentence(item);
-
+      const done = sessionState.answeredCurrent;
+      const ready = sessionState.detectiveSelectedTense && sessionState.detectiveSelectedPattern;
       return `
-        <div class="space-y-5">
-          <div class="p-5 rounded-xl bg-slate-900 text-white shadow-sm">
-            <span class="block text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">
-              Case File #${item.id} · Inspect This Sentence
-            </span>
-            <p class="text-lg sm:text-xl font-bold leading-snug">${sentence}</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Step 1: Tense -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">
-                1. Which passive tense is used?
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                ${["present", "past"].map(t => {
-                  const label = t === "present" ? "Present Passive" : "Past Passive";
-                  let cls = "bg-white border-slate-300 hover:border-indigo-400 text-slate-800";
-                  if (sessionState.answeredCurrent) {
-                    if (t === item.tense) {
-                      cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
-                    } else if (t === sessionState.detectiveSelectedTense) {
-                      cls = "bg-rose-50 border-rose-500 text-rose-900";
-                    } else {
-                      cls = "bg-slate-100 border-slate-200 text-slate-400";
-                    }
-                  } else if (sessionState.detectiveSelectedTense === t) {
-                    cls = "bg-indigo-50 border-indigo-600 text-indigo-900 font-semibold";
-                  }
-                  return `
-                    <button type="button" onclick="pickDetectiveTense('${t}')" ${sessionState.answeredCurrent ? "disabled" : ""}
-                      class="p-3 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">
-                      ${label}
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-
-            <!-- Step 2: Structure -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">
-                2. Which structure fits best?
-              </div>
-              <div class="space-y-2">
-                ${sessionState.detectivePatternOptions.map(opt => {
-                  let cls = "bg-white border-slate-300 hover:border-indigo-400 text-slate-800";
-                  if (sessionState.answeredCurrent) {
-                    if (opt === sessionState.detectiveCorrectPattern) {
-                      cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
-                    } else if (opt === sessionState.detectiveSelectedPattern) {
-                      cls = "bg-rose-50 border-rose-500 text-rose-900";
-                    } else {
-                      cls = "bg-slate-100 border-slate-200 text-slate-400";
-                    }
-                  } else if (sessionState.detectiveSelectedPattern === opt) {
-                    cls = "bg-indigo-50 border-indigo-600 text-indigo-900 font-semibold";
-                  }
-                  const escaped = opt.replace(/'/g, "\\'");
-                  return `
-                    <button type="button" onclick="pickDetectivePattern('${escaped}')" ${sessionState.answeredCurrent ? "disabled" : ""}
-                      class="w-full p-3 rounded-xl border-2 text-left text-xs sm:text-sm transition ${cls}">
-                      ${opt}
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="button" onclick="submitDetectiveAnswer()" ${sessionState.answeredCurrent ? "disabled" : ""}
-              class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-sm transition">
-              Verify Case
-            </button>
-          </div>
+        <p class="sentence">${getDetectiveSentence(item)}</p>
+        <div class="two">
+          <fieldset><legend>Which passive tense is used?</legend>
+            ${["present", "past"].map(t => `
+              <button type="button" onclick="pickDetectiveTense('${t}')" ${done ? "disabled" : ""}
+                aria-pressed="${sessionState.detectiveSelectedTense === t}"
+                class="${choiceClass(t === item.tense, sessionState.detectiveSelectedTense === t)}">${TENSE_META[t].label}</button>`).join("")}
+          </fieldset>
+          <fieldset><legend>Which structure fits best?</legend>
+            ${sessionState.detectivePatternOptions.map(opt => `
+              <button type="button" onclick="pickDetectivePattern('${opt.replace(/'/g, "\\'")}')" ${done ? "disabled" : ""}
+                aria-pressed="${sessionState.detectiveSelectedPattern === opt}"
+                class="${choiceClass(opt === sessionState.detectiveCorrectPattern, sessionState.detectiveSelectedPattern === opt)}">${opt}</button>`).join("")}
+          </fieldset>
         </div>
-      `;
+        ${done ? "" : `<div class="actions end"><button class="btn" onclick="submitDetectiveAnswer()" ${ready ? "" : "disabled"}>Check answer</button></div>`}`;
     }
 
     function pickDetectiveTense(t) {
@@ -1155,134 +844,54 @@
     }
 
     function renderTransformationControls(item) {
+      const done = sessionState.answeredCurrent;
       return `
-        <div class="space-y-4">
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Active Sentence</span>
-            <p class="text-lg font-bold text-slate-900">${item.activeSentence}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label for="transform-input" class="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Passive Transformation
-            </label>
-            <button type="button" onclick="toggleRevealTarget()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">
-              ${sessionState.revealedTarget ? "Hide Target Passive" : "Show Target Passive"}
-            </button>
-          </div>
-
-          ${sessionState.revealedTarget ? `
-            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm text-indigo-950">
-              <strong class="uppercase tracking-wider text-xs text-indigo-700 mr-2">Target:</strong>
-              ${item.targetPassive}
-            </div>
-          ` : ""}
-
-          <div class="flex flex-col sm:flex-row gap-3">
-            <input id="transform-input" type="text"
-              value="${sessionState.typedTransformation.replace(/"/g, '&quot;')}"
-              ${sessionState.answeredCurrent ? "disabled" : ""}
-              oninput="sessionState.typedTransformation = this.value"
-              onkeydown="if(event.key==='Enter') submitTransformationAnswer()"
-              placeholder="Type the passive sentence..."
-              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
-
-            <button type="button" onclick="submitTransformationAnswer()" ${sessionState.answeredCurrent ? "disabled" : ""}
-              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-sm transition">
-              Check Transformation
-            </button>
-          </div>
+        <p class="sentence">${item.activeSentence}</p>
+        <label for="transform-input">Rewrite it in the passive</label>
+        <div class="answer">
+          <input id="transform-input" type="text" autocomplete="off" autocapitalize="sentences"
+            value="${escapeHTML(sessionState.typedTransformation)}" ${done ? "disabled" : ""}
+            oninput="sessionState.typedTransformation = this.value"
+            onkeydown="if(event.key==='Enter') submitTransformationAnswer()">
+          <button type="button" class="btn" onclick="submitTransformationAnswer()" ${done ? "disabled" : ""}>Check answer</button>
         </div>
-      `;
+        <button type="button" class="link" onclick="toggleRevealTarget()">${sessionState.revealedTarget ? "Hide the answer" : "Show the answer"}</button>
+        ${sessionState.revealedTarget ? `<p class="reveal">${item.targetPassive}</p>` : ""}`;
     }
 
     function renderChoiceControls(item) {
+      // Opciones barajadas: la correcta ya no aparece siempre la primera
+      if (!sessionState.order || sessionState.orderFor !== item.id) {
+        sessionState.order = shuffleArray(item.options.map((_, i) => i));
+        sessionState.orderFor = item.id;
+      }
       return `
-        <div class="space-y-4">
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Passive Form</span>
-            <p class="text-lg font-bold text-slate-900">${item.promptSentence}</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            ${item.options.map((opt, idx) => {
-              let cls = "bg-white border-slate-200 hover:border-indigo-400 text-slate-800";
-              if (sessionState.answeredCurrent) {
-                if (idx === item.correctOptionIndex) {
-                  cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
-                } else if (idx === sessionState.selectedOptionIdx) {
-                  cls = "bg-rose-50 border-rose-500 text-rose-900";
-                } else {
-                  cls = "bg-slate-50 border-slate-200 text-slate-400";
-                }
-              }
-              return `
-                <button type="button" onclick="selectChoiceOption(${idx})" ${sessionState.answeredCurrent ? "disabled" : ""}
-                  class="p-4 rounded-xl border-2 text-left text-sm transition ${cls}">
-                  ${opt}
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
+        <p class="sentence">${item.promptSentence.replace(/_+/, '<span class="gap"></span>')}</p>
+        <div class="options">
+          ${sessionState.order.map(idx => `
+            <button type="button" onclick="selectChoiceOption(${idx})" ${sessionState.answeredCurrent ? "disabled" : ""}
+              class="${choiceClass(idx === item.correctOptionIndex, idx === sessionState.selectedOptionIdx)}">${item.options[idx]}</button>`).join("")}
+        </div>`;
     }
 
     function renderFeedbackPanel(item) {
       const panelId = `game-rule-panel-${item.id}`;
       const isLast = sessionState.index + 1 >= sessionState.items.length;
-
       return `
-        <div class="p-5 rounded-2xl border ${sessionState.isCorrect ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"} space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-sm ${sessionState.isCorrect ? "text-emerald-800" : "text-rose-800"}">
-              ${sessionState.isCorrect ? "Correct" : "Incorrect"}
-            </span>
-            <div class="flex items-center gap-1.5">
-              ${getTenseBadgeHTML(item.tense)}
-              ${getCategoryBadgeHTML(item.category)}
-            </div>
+        <div class="feedback ${sessionState.isCorrect ? "ok" : "no"}" role="status">
+          <h3>${sessionState.isCorrect ? "Correct" : "Not quite"}</h3>
+          <dl>
+            ${modeFilter === "detective" ? `<dt>Answer</dt><dd>${TENSE_META[item.tense].label}: ${sessionState.detectiveCorrectPattern}</dd>` : ""}
+            ${item.category === "transformation" && modeFilter !== "detective" ? `<dt>Model answer</dt><dd>${item.targetPassive}</dd>` : ""}
+            <dt>Verb form: ${item.correctVerbForm}</dt><dd>${item.verbFormFeedbackSlot}</dd>
+            <dt>Why the passive works here</dt><dd>${item.suitabilityFeedbackSlot}</dd>
+          </dl>
+          <div class="actions between">
+            <button type="button" class="link" onclick="toggleRulePanel('${panelId}')">Check the rule</button>
+            <button type="button" class="btn" onclick="nextSessionItem()">${isLast ? "Finish session" : "Next sentence"}</button>
           </div>
-
-          ${modeFilter === "detective" ? `
-            <div class="p-3 rounded-xl bg-white/80 border border-slate-200 text-xs sm:text-sm text-slate-800">
-              <strong class="block text-xs uppercase tracking-wider text-slate-500 mb-0.5">Expected Case Diagnosis</strong>
-              ${TENSE_META[item.tense].label} · ${sessionState.detectiveCorrectPattern}
-            </div>
-          ` : ""}
-
-          ${item.category === "transformation" ? `
-            <div class="p-3 rounded-xl bg-white/80 border border-slate-200 text-xs sm:text-sm text-slate-800">
-              <strong class="block text-xs uppercase tracking-wider text-slate-500 mb-0.5">Target Passive</strong>
-              ${item.targetPassive}
-            </div>
-          ` : ""}
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="p-3.5 rounded-xl bg-white/80 border border-slate-200 text-slate-800 space-y-1">
-              <strong class="block text-xs uppercase tracking-wider text-slate-500">Correct Verb Form</strong>
-              <div>${item.correctVerbForm}</div>
-              <div class="text-slate-600 border-t border-slate-100 pt-1">${item.verbFormFeedbackSlot}</div>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-white/80 border border-slate-200 text-slate-800 space-y-1">
-              <strong class="block text-xs uppercase tracking-wider text-slate-500">Why Passive Is Suitable</strong>
-              <div>${item.suitabilityFeedbackSlot}</div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="button" onclick="toggleRulePanel('${panelId}')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
-              Check the Rule
-            </button>
-            <button type="button" onclick="nextSessionItem()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
-              ${isLast ? "Finish Session" : "Next Item &rarr;"}
-            </button>
-          </div>
-
           ${getRuleCheckHTML(item, panelId)}
-        </div>
-      `;
+        </div>`;
     }
 
     function toggleRevealTarget() {
@@ -1344,6 +953,7 @@
     function nextSessionItem() {
       if (sessionState.index + 1 < sessionState.items.length) {
         sessionState.index++;
+        sessionState.order = null;
         sessionState.answeredCurrent = false;
         sessionState.isCorrect = false;
         sessionState.userAnswer = "";
@@ -1375,45 +985,14 @@
       document.getElementById("prog-accuracy").textContent = `${acc}%`;
       document.getElementById("prog-overall-bar").style.width = `${pct}%`;
 
-      const tenseGrid = document.getElementById("prog-tense-grid");
-      tenseGrid.innerHTML = ["present", "past"].map(t => {
-        const meta = TENSE_META[t];
-        const tItems = APP_CONTENT.items.filter(i => i.tense === t);
-        const done = tItems.filter(i => progressState.completedItemIds.includes(i.id)).length;
-        const tPct = tItems.length > 0 ? Math.round((done / tItems.length) * 100) : 0;
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900">${meta.label}</span>
-              <span class="text-xs font-bold ${meta.text}">${done} / ${tItems.length} items</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${tPct}%"></div>
-            </div>
-          </div>
-        `;
+      const rows = (keys, field, meta) => keys.map(k => {
+        const list = APP_CONTENT.items.filter(i => i[field] === k);
+        const done = list.filter(i => progressState.completedItemIds.includes(i.id)).length;
+        return `<div class="row"><span>${meta[k].label}</span><span>${done} of ${list.length}</span>
+          <div class="bar"><i style="width:${Math.round(done / list.length * 100)}%"></i></div></div>`;
       }).join("");
-
-      const catGrid = document.getElementById("prog-category-grid");
-      catGrid.innerHTML = ["transformation", "form"].map(c => {
-        const meta = CATEGORY_META[c];
-        const cItems = APP_CONTENT.items.filter(i => i.category === c);
-        const done = cItems.filter(i => progressState.completedItemIds.includes(i.id)).length;
-        const cPct = cItems.length > 0 ? Math.round((done / cItems.length) * 100) : 0;
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900 text-sm">${meta.label}</span>
-              <span class="text-xs font-bold ${meta.text}">${done} / ${cItems.length}</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${cPct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("prog-tense-grid").innerHTML = rows(["present", "past"], "tense", TENSE_META);
+      document.getElementById("prog-category-grid").innerHTML = rows(["transformation", "form"], "category", CATEGORY_META);
 
       const mistakes = progressState.mistakes;
       document.getElementById("prog-missed-count").textContent = mistakes.length;
@@ -1423,60 +1002,27 @@
 
       const listEl = document.getElementById("mistakes-list-container");
       if (mistakes.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
-            <p class="text-sm font-semibold text-slate-700">No missed items saved.</p>
-          </div>
-        `;
+        listEl.innerHTML = `<p class="empty">Nothing to review yet. Sentences you get wrong will be listed here.</p>`;
         return;
       }
 
       listEl.innerHTML = mistakes.map(m => {
         const panelId = `mistake-rule-panel-${m.uid}`;
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                ${getTenseBadgeHTML(m.tense)}
-                ${getCategoryBadgeHTML(m.category)}
-              </div>
-              <button onclick="dismissMistake('${m.uid}')" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
-                Dismiss
-              </button>
+          <article class="mistake">
+            <p class="prompt">${m.prompt}</p>
+            <dl>
+              <dt>Your answer</dt><dd class="bad">${escapeHTML(m.userAnswer)}</dd>
+              <dt>Correct verb form</dt><dd class="good">${m.correctVerbForm}</dd>
+              <dt>Verb form</dt><dd>${m.verbFormFeedbackSlot}</dd>
+              <dt>Why the passive works here</dt><dd>${m.suitabilityFeedbackSlot}</dd>
+            </dl>
+            <div class="actions between">
+              <button type="button" class="link" onclick="toggleRulePanel('${panelId}')">Check the rule</button>
+              <button type="button" class="link" onclick="dismissMistake('${m.uid}')">Dismiss</button>
             </div>
-
-            <p class="font-bold text-slate-900 text-sm sm:text-base">${m.prompt}</p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-                <span class="font-bold block mb-0.5">Your Answer</span>
-                ${m.userAnswer}
-              </div>
-              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
-                <span class="font-bold block mb-0.5">Correct Verb Form</span>
-                ${m.correctVerbForm}
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
-                <span class="font-bold text-slate-800 block mb-0.5">Verb Form Feedback</span>
-                ${m.verbFormFeedbackSlot}
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
-                <span class="font-bold text-slate-800 block mb-0.5">Why Passive Is Suitable</span>
-                ${m.suitabilityFeedbackSlot}
-              </div>
-            </div>
-
-            <div>
-              <button type="button" onclick="toggleRulePanel('${panelId}')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                Check the Rule
-              </button>
-              ${getRuleCheckHTML(m, panelId)}
-            </div>
-          </div>
-        `;
+            ${getRuleCheckHTML(m, panelId)}
+          </article>`;
       }).join("");
     }
 
@@ -1497,14 +1043,12 @@
        ======================================================================= */
     function openResetModal() {
       const modal = document.getElementById("reset-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modal.showModal();
     }
 
     function closeResetModal() {
       const modal = document.getElementById("reset-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      modal.close();
     }
 
     function confirmResetProgress() {
