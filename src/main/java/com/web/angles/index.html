@@ -6,134 +6,138 @@
 <title>Passive Voice Practice App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17231f;--green:#163d32;--paper:#fff;--mist:#f1f3f0;--line:#d5dad6;--soft:#56635e;--gold:#a8853f;--red:#8c2f39;
---serif:"Lora",Georgia,serif;--sans:"Source Sans 3","Source Sans Pro",system-ui,sans-serif}
+:root{--ink:#16123a;--blue:#2337d6;--tomato:#ff5b37;--sun:#ffc531;--paper:#fff;--wash:#eef0ff;--line:#d9dbf0;--soft:#56527a;
+--green:#2337d6;--gold:#ffc531;--red:#b3260c;--mist:#eef0ff;
+--display:"Anton","Arial Narrow",sans-serif;--sans:"DM Sans",system-ui,sans-serif;--out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:400 1.0625rem/1.6 var(--sans);color:var(--ink);background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+html{scroll-behavior:smooth;scrollbar-color:var(--blue) var(--wash)}
+::selection{background:var(--sun);color:var(--ink)}
+body{font:400 1.0625rem/1.6 var(--sans);color:var(--ink);background:var(--paper);min-height:100vh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .hidden{display:none!important}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
-h1{font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:-.01em}
-h2{font-size:1.7rem}h3{font-size:1.35rem}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
-button:disabled{cursor:default}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.wrap{width:100%;max-width:62rem;margin:0 auto;padding:0 1.25rem}
-header{background:var(--green);color:#fff;border-bottom:3px solid var(--gold)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
-.brand{font:500 1.5rem var(--serif);color:#fff}
-nav{display:flex;gap:1.75rem}
-.nav-btn{color:#d3ddd8;padding:.5rem 0;border-bottom:2px solid transparent}
-.nav-btn:hover{color:#fff}
-.nav-btn[aria-current]{color:#fff;border-color:var(--gold)}
-#nav-mistake-badge{margin-left:.35rem;font-size:.85rem;color:#e8cf95}
-main.wrap{flex:1;padding-top:3.5rem;padding-bottom:4rem}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(3.2rem,9vw,6rem)}h2{font-size:clamp(1.9rem,4vw,2.8rem)}h3{font-size:1.5rem}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.wrap{width:100%;max-width:72rem;margin:0 auto;padding:0 1.25rem}
+header{background:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:5rem}
+.brand{font:400 1.5rem var(--display);color:var(--ink)}
+nav{display:flex;gap:.25rem;background:var(--wash);padding:.3rem;border-radius:99px}
+.nav-btn{padding:.45rem 1.15rem;border-radius:99px;font-weight:500}
+.nav-btn[aria-current]{background:var(--ink);color:#fff}
+#nav-mistake-badge{margin-left:.4rem;background:var(--sun);color:var(--ink);border-radius:99px;padding:0 .45rem;font-size:.8rem}
+main.wrap{flex:1;padding-top:1.5rem;padding-bottom:5rem}
 .lead{font-size:1.2rem;color:var(--soft);max-width:36rem;margin-top:.75rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.5rem}
 .actions.end{justify-content:flex-end}.actions.between{justify-content:space-between}
-.btn{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:3px;padding:.7rem 1.4rem;font-weight:600}
-.btn:hover:not(:disabled){background:#0e2b23}
-.btn.ghost{background:none;color:var(--green)}.btn.ghost:hover{background:var(--mist)}
-.btn.danger{background:var(--red);border-color:var(--red)}.btn.danger:hover{background:#70232d}
+.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:.75rem 1.6rem;font-weight:700;transition:transform 150ms var(--out),background-color 150ms}
+.btn:active:not(:disabled),.choice:active:not(:disabled),.modes button:active{transform:scale(.97)}
+.btn:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:none;color:var(--ink)}.btn.ghost:hover{background:var(--wash);border-color:var(--ink)}
+.btn.danger{background:var(--red);border-color:var(--red)}
 .btn:disabled{opacity:.4}
-.link{color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold);padding:.5rem 0}
-/* portada: la transformación activa → pasiva */
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
-.demo{background:var(--mist);padding:2.25rem;font:400 1.7rem/1.4 var(--serif)}
-.demo p+p{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.demo small{display:block;font:400 .95rem var(--sans);color:var(--soft)}
-.s,.o,.v{border-bottom:3px solid}.s{border-color:var(--gold)}.o{border-color:var(--green)}.v{border-color:var(--red)}
-.key{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.75rem;font:400 .9rem var(--sans)}
-.block{margin-top:4.5rem}
-.block>h2{margin-bottom:1rem}
-.modes{border-top:1px solid var(--ink)}
-.modes button{display:grid;grid-template-columns:16rem 1fr auto;gap:1rem;align-items:baseline;width:100%;text-align:left;padding:1.25rem .5rem;border-bottom:1px solid var(--line)}
-.modes button:hover{background:var(--mist)}
-.modes strong{font:500 1.45rem var(--serif)}
-.modes span{color:var(--soft)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.5rem;text-align:center}
-.stats div+div{border-left:1px solid var(--line)}
-.stats b{display:block;font:500 2.75rem/1.1 var(--serif);color:var(--green)}
-.stats span{color:var(--soft);font-size:.95rem}
+.link{color:var(--blue);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;padding:.5rem 0}
+/* portada: la frase que se da la vuelta */
+.hero{background:var(--blue);color:#fff;border-radius:2rem;padding:clamp(1.5rem,3.5vw,2.75rem)}
+.hero h1{font-size:clamp(3rem,7vw,5rem)}
+.hero .lead{color:#e4e7ff}
+.hero .btn{background:#fff;border-color:#fff;color:var(--ink)}.hero .btn:hover{background:var(--sun);border-color:var(--sun)}
+.hero .btn.ghost{background:none;color:#fff}.hero .btn.ghost:hover{color:var(--ink);background:#fff}
+.flip{margin-top:1.75rem;border-top:2px solid #ffffff40;padding-top:.5rem}
+.words{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;min-height:7.5rem;align-content:center;font:400 clamp(1.8rem,4.6vw,3.4rem)/1.2 var(--display)}
+.w{display:inline-block;padding:.15em .45em;border-radius:.3em;color:var(--ink)}
+.w.s{background:var(--sun)}.w.v{background:var(--tomato)}.w.o{background:#fff}.w.by{color:#fff;padding-inline:0}
+.flipbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center;margin-top:1.25rem}
+.key{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.95rem}
+.key span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;margin-right:.45rem;background:var(--c)}
+.toggle{display:flex;background:#00000040;border-radius:99px;padding:.3rem}
+.toggle button{color:#fff;border-radius:99px;padding:.5rem 1.4rem;font-weight:700}
+.toggle button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.block{margin-top:5rem}.block>h2{margin-bottom:1.5rem}
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.modes button{grid-column:span 2;display:flex;flex-direction:column;gap:.6rem;text-align:left;border-radius:1.5rem;padding:1.75rem;min-height:13rem;transition:transform 180ms var(--out)}
+.modes button:nth-child(1){grid-column:span 4;background:var(--ink);color:#fff}
+.modes button:nth-child(2){background:var(--tomato)}
+.modes button:nth-child(3){background:var(--sun)}
+.modes button:nth-child(4){grid-column:span 4;background:var(--wash)}
+.modes strong{font:400 clamp(1.8rem,3vw,2.5rem)/1.1 var(--display)}
+.modes span:last-child{margin-top:auto;font-weight:700}
+@media(hover:hover){.modes button:hover{transform:translateY(-4px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.stats div{background:var(--wash);border-radius:1.25rem;padding:1.25rem}
+.stats b{display:block;font:400 3rem/1.1 var(--display);color:var(--blue)}.stats span{color:var(--soft);font-size:.95rem;line-height:1.35}
 /* learn */
-.learn{display:grid;grid-template-columns:15rem 1fr;gap:3.5rem;margin-top:2.5rem;align-items:start}
-.toc{list-style:none;position:sticky;top:1.5rem;border-top:1px solid var(--ink)}
-.toc button{width:100%;text-align:left;padding:.65rem 0;border-bottom:1px solid var(--line);line-height:1.35}
-.toc button:hover{color:var(--red)}
-.lesson{max-width:40rem;padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
-.lesson h2{margin-bottom:.9rem}
-.lesson div{line-height:1.85}
-.lesson strong{font-weight:600;color:var(--green)}
-mark{background:linear-gradient(transparent 62%,#eadcb8 62%);color:inherit}
+.learn{display:grid;grid-template-columns:16rem 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.toc{list-style:none;position:sticky;top:1.5rem;display:grid;gap:.4rem}
+.toc button{width:100%;text-align:left;padding:.65rem 1rem;border-radius:.8rem;background:var(--wash);line-height:1.35;font-weight:500}
+.toc button:hover{background:var(--ink);color:#fff}
+.lesson{max-width:48rem;margin-bottom:4rem;scroll-margin-top:1.5rem}
+.lesson h2{margin-bottom:1rem}.lesson>div{line-height:1.85}
+.lesson strong{color:var(--blue)}
+mark{background:var(--sun);color:var(--ink);padding:0 .2em;border-radius:.2em}
+.lesson h3{margin:1.75rem 0 .75rem}
+.examples{list-style:none;display:grid;gap:.75rem}
+.examples li{border:2px solid var(--ink);border-radius:1.1rem;overflow:hidden}
+.examples span,.examples strong{display:block;padding:.7rem 1.1rem}
+.lesson .examples strong{background:var(--blue);color:#fff}
 /* ejercicios */
-.modebar{display:flex;flex-wrap:wrap;gap:.25rem 2rem;border-bottom:1px solid var(--line);margin-top:2rem}
-.mode-btn{padding:.75rem 0;border-bottom:3px solid transparent;color:var(--soft)}
-.mode-btn[aria-pressed="true"]{color:var(--ink);border-color:var(--gold);font-weight:600}
-.scoreline{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:.75rem}
-#game-stage{max-width:48rem;margin:2.5rem auto 0}
+.modebar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.mode-btn{padding:.55rem 1.2rem;border-radius:99px;border:2px solid var(--line);font-weight:500}
+.mode-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.scoreline{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+#game-stage{max-width:56rem;margin-top:1.5rem;background:var(--wash);border-radius:2rem;padding:clamp(1.25rem,4vw,2.75rem)}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--soft);font-size:.95rem}
-.tags{display:flex;gap:1.25rem;font-style:italic}
-.bar{height:3px;background:var(--line);margin-top:.5rem}
-.bar i{display:block;height:100%;background:var(--green)}
-.sentence{font:400 clamp(1.6rem,4vw,2.1rem)/1.4 var(--serif);margin:2rem 0}
-.gap{display:inline-block;width:4.5em;border-bottom:2px solid var(--ink)}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap}.tag{background:#fff;border-radius:99px;padding:0 .75rem;color:var(--ink)}
+.bar{height:.6rem;background:#fff;border-radius:99px;margin-top:.75rem;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--tomato);border-radius:99px}
+.sentence{font:400 clamp(1.8rem,4.5vw,2.8rem)/1.35 var(--display);margin:2rem 0}
+.gap{display:inline-block;width:4.5em;height:1em;vertical-align:-.15em;background:var(--sun);border-radius:.2em}
 .options{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-fieldset{border:0;min-width:0}legend{font-weight:600;margin-bottom:.75rem}
+fieldset{border:0;min-width:0}legend{font-weight:700;margin-bottom:.75rem}
 fieldset .choice{display:block;width:100%;margin-bottom:.6rem}
-.choice{border:1px solid var(--line);border-radius:3px;padding:.8rem 1rem;text-align:left}
-.choice:hover:not(:disabled){border-color:var(--green);background:var(--mist)}
-.choice.picked{border-color:var(--green);box-shadow:inset 4px 0 var(--green);background:var(--mist)}
-.choice.right{border-color:var(--green);background:#e3eee8;font-weight:600}.choice.right::after{content:" ✓"}
-.choice.wrong{border-color:var(--red);background:#f6e8e9}.choice.wrong::after{content:" ✗"}
-.choice.dim{color:#7c8782}
-label{display:block;font-weight:600;margin-bottom:.5rem}
+.choice{background:#fff;border:2px solid var(--line);border-radius:1rem;padding:.9rem 1.1rem;text-align:left;font-weight:500;transition:transform 150ms var(--out),border-color 150ms}
+.choice:hover:not(:disabled),.choice.picked{border-color:var(--blue)}
+.choice.picked{background:var(--blue);color:#fff}
+.choice.right{background:#c9f2d4;border-color:#147a3d}.choice.right::after{content:" (correct)";font-weight:700}
+.choice.wrong{background:#ffdbd3;border-color:var(--red)}.choice.wrong::after{content:" (your answer)"}
+.choice.dim{color:var(--soft)}
+label{display:block;font-weight:700;margin-bottom:.5rem}
 .answer{display:flex;gap:.75rem}
-input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--ink);padding:.5rem 0;font:400 1.3rem var(--serif);background:none;border-radius:0}
-.reveal{background:var(--mist);padding:.75rem 1rem}
-.feedback{margin-top:2rem;padding:1.5rem;background:var(--mist);border-top:3px solid var(--green)}
+input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:1rem;padding:.7rem 1rem;font-size:1.2rem;background:#fff;caret-color:var(--tomato)}
+.reveal{background:var(--sun);border-radius:1rem;padding:.75rem 1rem}
+.feedback{margin-top:2rem;padding:1.5rem;background:#fff;border-radius:1.25rem;border:3px solid #147a3d}
 .feedback.no{border-color:var(--red)}.feedback.no h3{color:var(--red)}
-dt{font-weight:600;margin-top:.9rem}dd{max-width:40rem}
-.rule{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
-.done{text-align:center}.done .actions{justify-content:center}.big{font:500 4rem var(--serif);color:var(--green)}
+dt{font-weight:700;margin-top:.9rem}dd{max-width:40rem}
+.rule{margin-top:1rem;padding:1rem;background:var(--wash);border-radius:1rem}
+.done{text-align:center}.done .actions{justify-content:center}.big{font:400 5rem var(--display);color:var(--blue)}
 /* progreso */
-.row{display:grid;grid-template-columns:1fr auto;padding:1rem 0;border-bottom:1px solid var(--line)}
-.row .bar{grid-column:1/-1}
-.mistake{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.prompt{font:500 1.4rem/1.4 var(--serif)}
-.bad{color:var(--red)}.good{color:var(--green);font-weight:600}
-.empty{color:var(--soft)}
-footer{border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:1.25rem;padding-bottom:1.25rem}
-dialog{margin:auto;border:0;border-top:3px solid var(--gold);padding:1.75rem;max-width:26rem;width:calc(100% - 2rem);color:var(--ink)}
-dialog::backdrop{background:rgba(14,43,35,.6)}
-@media(max-width:760px){
- header .wrap{justify-content:center;min-height:3.75rem}
- .brand{font-size:1.3rem}
- nav{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--green);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
- .nav-btn{padding:.9rem 0 .75rem;border:0;font-size:.95rem}
- .nav-btn[aria-current]{background:#0e2b23;font-weight:600}
- body{padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
- main.wrap{padding-top:2rem;padding-bottom:2.5rem}
- .hero,.learn,.two{grid-template-columns:1fr;gap:2rem}
- .demo{font-size:1.4rem;padding:1.5rem}
- .block{margin-top:3rem}
- .hero .actions .btn{flex:1}
- .modes button{grid-template-columns:1fr auto;gap:.15rem 1rem}
- .modes button span:first-of-type{grid-row:2;grid-column:1/-1}
- .modes strong+span+span{grid-row:1;grid-column:2}
- .toc{position:static}
- .modebar{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
- .mode-btn{text-align:left}
- .options{grid-template-columns:1fr}
- .answer{flex-direction:column}
- input{flex:none;width:100%}
- .stats b{font-size:2.2rem}
+.row{display:grid;grid-template-columns:1fr auto;background:var(--wash);border-radius:1.25rem;padding:1rem 1.25rem;margin-bottom:.75rem}
+.mistake{margin-bottom:1rem;padding:1.5rem;border:2px solid var(--line);border-radius:1.25rem}
+.prompt{font:400 1.5rem/1.4 var(--display)}
+.bad{color:var(--red)}.good{color:#147a3d;font-weight:700}.empty{color:var(--soft)}
+#btn-review{margin-bottom:1.5rem}
+footer{background:var(--ink);color:#fff;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:2rem;padding-bottom:2rem}
+dialog{margin:auto;border:0;border-radius:1.5rem;padding:1.75rem;max-width:26rem;width:calc(100% - 2rem);color:var(--ink)}
+dialog::backdrop{background:rgba(22,18,58,.65)}
+@media(max-width:820px){
+ header .wrap{justify-content:center;min-height:4rem}
+ nav{position:fixed;z-index:10;left:.75rem;right:.75rem;bottom:calc(.6rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff}
+ .nav-btn{padding:.7rem 0;font-size:.9rem}.nav-btn[aria-current]{background:#fff;color:var(--ink)}
+ body{padding-bottom:5rem}
+ main.wrap{padding-top:.25rem;padding-bottom:2.5rem}
+ .hero{border-radius:1.5rem}
+ .words{min-height:12rem}
+ .learn,.two{grid-template-columns:1fr;gap:2rem}.toc{position:static}
+ .modes{grid-template-columns:1fr}.modes button,.modes button:nth-child(n){grid-column:auto;min-height:10rem}
+ .options{grid-template-columns:1fr}.answer{flex-direction:column}input{flex:none;width:100%}
+ .stats{gap:.5rem}.stats div{padding:.8rem}.stats b{font-size:2.2rem}
+ .block{margin-top:3.5rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -150,19 +154,24 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
 <main class="wrap">
   <section id="view-home" class="view-section">
     <div class="hero">
-      <div>
-        <h1>The English passive voice</h1>
-        <p class="lead">Learn how present and past passive sentences are built, then practise with 14 examples and instant feedback.</p>
-        <div class="actions">
-          <button class="btn" onclick="navigateTo('learn')">Start learning</button>
-          <button class="btn ghost" onclick="navigateTo('minigames')">Practise now</button>
+      <h1>Flip the sentence</h1>
+      <p class="lead">That is the English passive voice. See how it works, then practise with 14 sentences and instant feedback.</p>
+      <div class="actions">
+        <button class="btn" onclick="navigateTo('learn')">Start learning</button>
+        <button class="btn ghost" onclick="navigateTo('minigames')">Practise now</button>
+      </div>
+      <div class="flip">
+        <p class="words" id="flip-words" aria-live="polite">
+          <span class="w s" data-w="s">David</span><span class="w v" data-w="v">designs</span><span class="w o" data-w="o">the interface</span>
+        </p>
+        <div class="flipbar">
+          <div class="toggle" role="group" aria-label="Sentence voice">
+            <button type="button" id="voice-active" aria-pressed="true" onclick="setVoice(false)">Active</button>
+            <button type="button" id="voice-passive" aria-pressed="false" onclick="setVoice(true)">Passive</button>
+          </div>
+          <div class="key"><span style="--c:var(--sun)">Who does it</span><span style="--c:var(--tomato)">Verb</span><span style="--c:#fff">What receives it</span></div>
         </div>
       </div>
-      <figure class="demo">
-        <p><small>Active</small><span class="s">David</span> <span class="v">designs</span> <span class="o">the interface</span>.</p>
-        <p><small>Passive</small><span class="o">The interface</span> <span class="v">is designed</span> by <span class="s">David</span>.</p>
-        <figcaption class="key"><span class="s">Who does it</span><span class="v">Verb</span><span class="o">What receives it</span></figcaption>
-      </figure>
     </div>
 
     <div class="block">
@@ -229,6 +238,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
     <div class="block"><h2>By exercise type</h2><div id="prog-category-grid"></div></div>
     <div class="block">
       <h2>Mistakes to review (<span id="prog-missed-count">0</span>)</h2>
+      <button id="btn-review" class="btn hidden" onclick="startGameFromHome('review')">Practise my mistakes</button>
       <div id="mistakes-list-container"></div>
       <button id="btn-clear-mistakes" class="link hidden" onclick="clearAllMistakes()">Clear all mistakes</button>
     </div>
@@ -258,26 +268,31 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       learnSections: [
         {
           id: "Basic Explanation",
+          examples: [["Someone cleans the office every day.", "The office is cleaned every day."], ["Someone stole my bike.", "My bike was stolen."]],
           slotLabel: "1. General Passive Voice Explanation",
           text: "The <strong>Passive Voice</strong> is used when the focus is on the <mark>action or result</mark> rather than the subject performing it. It is formed with a form of <strong>'to be' + past participle</strong> ('is eaten', 'was written'). In a passive sentence, the grammatical subject <mark>receives the action</mark> instead of doing it, and the agent is often omitted when it is <mark>unknown, obvious, or unimportant</mark>. For regular verbs, the past participle ends in <strong>'-ed'</strong>, while irregular verbs use their specific past participle form (such as 'written', 'built', 'sent', or 'taken')."
         },
         {
           id: "present-passive",
+          examples: [["They update the app every week.", "The app is updated every week."], ["They don't share passwords.", "Passwords aren't shared."], ["Do they test every feature?", "Is every feature tested?"]],
           slotLabel: "2. Present Passive Form",
           text: "The <strong>Present Passive</strong> is used for habits, general truths, processes, or facts in the present when the focus is on the action.<br><strong>Affirmative:</strong> [Subject] + <strong>[am/is/are]</strong> + <strong>[past participle]</strong> (+ by + [agent]). Ex.: 'The repository is updated every afternoon.'<br><strong>Negative:</strong> [Subject] + <strong>[am not / isn't / aren't]</strong> + <strong>[past participle]</strong>. Ex.: 'Unreviewed pull requests aren't merged into main.'<br><strong>Questions:</strong> <strong>[Am/Is/Are]</strong> + [subject] + <strong>[past participle]</strong>? (or [Wh-word] + [am/is/are] + [subject] + [past participle]?). Ex.: 'Are all edge cases checked before release?'"
         },
         {
           id: "past-passive",
+          examples: [["They sent the email yesterday.", "The email was sent yesterday."], ["They didn't fix the bugs.", "The bugs weren't fixed."], ["Did they save the file?", "Was the file saved?"]],
           slotLabel: "3. Past Passive Form",
           text: "The <strong>Past Passive</strong> is used for completed actions or events in the past when the action or outcome matters more than who performed it.<br><strong>Affirmative:</strong> [Subject] + <strong>[was/were]</strong> + <strong>[past participle]</strong> (+ by + [agent]). Ex.: 'The prototype was tested yesterday.'<br><strong>Negative:</strong> [Subject] + <strong>[wasn't / weren't]</strong> + <strong>[past participle]</strong>. Ex.: 'The refactor wasn't finished before the demo.'<br><strong>Questions:</strong> <strong>[Was/Were]</strong> + [subject] + <strong>[past participle]</strong>? (or [Wh-word] + [was/were] + [subject] + [past participle]?). Ex.: 'Were the handover notes sent on time?'"
         },
         {
           id: "when-suitable",
+          examples: [["Somebody hacked the server.", "The server was hacked."], ["A technician installs the updates automatically.", "The updates are installed automatically."]],
           slotLabel: "4. When Passive Is Suitable",
           text: "Passive voice is especially suitable when the doer of the action is <mark>unknown, unimportant, or already clear</mark> from context, as well as in <strong>formal, technical, or scientific writing</strong> where processes and results take priority. Include <strong>'by + agent'</strong> only when naming who did the action adds useful information. For example: 'The experiment was conducted successfully' focuses on the experiment rather than the person who ran it."
         },
         {
           id: "active-to-passive",
+          examples: [["Anna writes the report.", "The report is written by Anna."], ["Tom built these pages.", "These pages were built by Tom."]],
           slotLabel: "5. Active-to-Passive Transformation Guide",
           text: "To transform an active sentence into passive voice, follow these steps:<br>1) Identify the <strong>subject, verb (and tense), and object</strong> in the active sentence.<br>2) Move the <strong>object</strong> of the active sentence to the <strong>subject position</strong> of the passive sentence.<br>3) Use <strong>'to be'</strong> in the same tense as the active verb ('am/is/are' for present, 'was/were' for past) + the <strong>past participle</strong> of the main verb (keeping negatives on 'to be' and inverting 'to be' before the subject in questions).<br>4) Add <strong>'by + agent'</strong> only if it adds relevant information.<br>For example: 'The teacher explains the lesson' becomes 'The lesson is explained by the teacher.'"
         }
@@ -302,6 +317,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
         {
           id: 2,
           category: "transformation",
+          alternatives: ["The final specifications were approved on Monday by Sanchez.", "On Monday, the final specifications were approved by Sanchez."],
           tense: "past",
           activeSentence: "Sanchez approved the final specifications on Monday.",
           targetPassive: "The final specifications were approved by Sanchez on Monday.",
@@ -313,6 +329,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
         {
           id: 3,
           category: "transformation",
+          alternatives: ["Are all edge cases checked before the app goes live by Raul?"],
           tense: "present",
           activeSentence: "Does Raul check all edge cases before the app goes live?",
           targetPassive: "Are all edge cases checked by Raul before the app goes live?",
@@ -324,6 +341,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
         {
           id: 4,
           category: "transformation",
+          alternatives: ["No progress was made by Fran because the website had not been started yet."],
           tense: "past",
           activeSentence: "Fran did not make any progress because he hadn't started the website yet.",
           targetPassive: "No progress was made by Fran because he hadn't started the website yet.",
@@ -335,6 +353,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
         {
           id: 5,
           category: "transformation",
+          alternatives: ["Unreviewed pull requests are not merged by Jeremy into the main branch."],
           tense: "present",
           activeSentence: "Jeremy does not merge unreviewed pull requests into the main branch.",
           targetPassive: "Unreviewed pull requests are not merged into the main branch by Jeremy.",
@@ -549,10 +568,15 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       if (isCorrect) {
         progressState.totalCorrect++;
         sessionState.score++;
+        if (modeFilter === "review") {
+          progressState.mistakes = progressState.mistakes.filter(m => m.itemId !== item.id);
+        }
         if (!progressState.completedItemIds.includes(item.id)) {
           progressState.completedItemIds.push(item.id);
         }
       } else {
+        // una sola entrada por frase: la más reciente
+        progressState.mistakes = progressState.mistakes.filter(m => m.itemId !== item.id);
         progressState.mistakes.unshift({
           uid: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
           itemId: item.id,
@@ -580,6 +604,9 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
 
     function getItemsForMode(mode) {
       if (mode === "random" || mode === "detective") return shuffleArray(APP_CONTENT.items);
+      if (mode === "review") {
+        return APP_CONTENT.items.filter(item => progressState.mistakes.some(m => m.itemId === item.id));
+      }
       return APP_CONTENT.items.filter(item => item.category === mode);
     }
 
@@ -663,7 +690,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       document.getElementById("learn-index").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
         `<li><button type="button" onclick="document.getElementById('lesson-${i}').scrollIntoView()">${title(s)}</button></li>`).join("");
       document.getElementById("learn-sections-container").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
-        `<article class="lesson" id="lesson-${i}"><h2>${title(s)}</h2><div>${s.text}</div></article>`).join("");
+        `<article class="lesson" id="lesson-${i}"><h2>${title(s)}</h2><div>${s.text}</div><h3>Examples</h3><ul class="examples">${s.examples.map(([a, p]) => `<li><span>Active: ${a}</span><strong>Passive: ${p}</strong></li>`).join("")}</ul></article>`).join("");
     }
 
     /* =======================================================================
@@ -713,7 +740,12 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       const stage = document.getElementById("game-stage");
       const total = sessionState.items.length;
 
-      if (sessionState.finished || total === 0) {
+      if (total === 0) {
+        stage.innerHTML = `<p class="empty">No mistakes to practise. Choose another exercise above.</p>`;
+        return;
+      }
+
+      if (sessionState.finished) {
         stage.innerHTML = `
           <div class="done">
             <p class="big">${sessionState.score} / ${total}</p>
@@ -880,6 +912,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       return `
         <div class="feedback ${sessionState.isCorrect ? "ok" : "no"}" role="status">
           <h3>${sessionState.isCorrect ? "Correct" : "Not quite"}</h3>
+          ${!sessionState.isCorrect && item.category === "transformation" && modeFilter !== "detective" ? `<p>Your answer: ${escapeHTML(sessionState.userAnswer)}</p><p><strong>${sessionState.hint}</strong></p>` : ""}
           <dl>
             ${modeFilter === "detective" ? `<dt>Answer</dt><dd>${TENSE_META[item.tense].label}: ${sessionState.detectiveCorrectPattern}</dd>` : ""}
             ${item.category === "transformation" && modeFilter !== "detective" ? `<dt>Model answer</dt><dd>${item.targetPassive}</dd>` : ""}
@@ -902,13 +935,26 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
     function normalizeForComparison(str) {
       return str
         .toLowerCase()
-        .replace(/aren't/g, "are not")
-        .replace(/isn't/g, "is not")
-        .replace(/wasn't/g, "was not")
-        .replace(/weren't/g, "were not")
-        .replace(/[.,!?]/g, "")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/\b(are|is|was|were|had|does|did)n't\b/g, "$1 not")
+        .replace(/[.,!?;]/g, "")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    // shortcut: solo admite las variantes listadas en "alternatives"; añadir ahí las que falten
+    function checkTransformation(item, typed) {
+      const answer = normalizeForComparison(typed);
+      if ([item.targetPassive, ...(item.alternatives || [])].some(t => normalizeForComparison(t) === answer)) {
+        return { ok: true, hint: "" };
+      }
+      const has = phrase => ` ${answer} `.includes(` ${normalizeForComparison(phrase)} `);
+      const agent = item.targetPassive.match(/\bby \w+/)[0];
+      let hint = "The verb form is right. Check the word order and the rest of the sentence against the model answer.";
+      if (!has(item.correctVerbForm) && item.id !== 3) hint = `Check the verb. You need "${item.correctVerbForm}".`;
+      else if (item.id === 3 && !(has("are") && has("checked"))) hint = 'Check the verb. In this question you need "Are … checked".';
+      else if (!has(agent)) hint = `Say who does the action: add "${agent}".`;
+      return { ok: false, hint };
     }
 
     function submitTransformationAnswer() {
@@ -918,15 +964,10 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       const typed = inputEl ? inputEl.value.trim() : sessionState.typedTransformation.trim();
       sessionState.typedTransformation = typed;
 
-      const normTyped = normalizeForComparison(typed);
-      const normTarget = normalizeForComparison(item.targetPassive);
-      const normVerb = normalizeForComparison(item.correctVerbForm);
-
-      const isMatch = Boolean(normTyped) && (
-        normTyped === normTarget ||
-        normTyped === normVerb ||
-        normTyped.includes(normVerb)
-      );
+      if (!typed) return;
+      const result = checkTransformation(item, typed);
+      const isMatch = result.ok;
+      sessionState.hint = result.hint;
 
       sessionState.answeredCurrent = true;
       sessionState.isCorrect = isMatch;
@@ -996,6 +1037,7 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
 
       const mistakes = progressState.mistakes;
       document.getElementById("prog-missed-count").textContent = mistakes.length;
+      document.getElementById("btn-review").classList.toggle("hidden", mistakes.length === 0);
       const clearBtn = document.getElementById("btn-clear-mistakes");
       if (mistakes.length > 0) clearBtn.classList.remove("hidden");
       else clearBtn.classList.add("hidden");
@@ -1060,6 +1102,30 @@ dialog::backdrop{background:rgba(14,43,35,.6)}
       if (currentView === "home") updateHomeStats();
       if (currentView === "minigames") renderGameStage();
       if (currentView === "progress") renderProgressView();
+    }
+
+    // Portada: las mismas palabras cambian de sitio (técnica FLIP)
+    function setVoice(passive) {
+      const box = document.getElementById("flip-words");
+      const el = k => box.querySelector(`[data-w="${k}"]`);
+      const parts = ["s", "v", "o"].map(el);
+      const before = parts.map(e => e.getBoundingClientRect());
+      box.querySelectorAll(".by").forEach(e => e.remove());
+      const [s, v, o] = parts;
+      v.textContent = passive ? "is designed" : "designs";
+      o.textContent = passive ? "The interface" : "the interface";
+      if (passive) {
+        const by = Object.assign(document.createElement("span"), { className: "w by", textContent: "by" });
+        box.append(o, v, by, s);
+      } else box.append(s, v, o);
+      document.getElementById("voice-active").setAttribute("aria-pressed", !passive);
+      document.getElementById("voice-passive").setAttribute("aria-pressed", passive);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      parts.forEach((e, i) => {
+        const now = e.getBoundingClientRect();
+        e.animate([{ transform: `translate(${before[i].x - now.x}px, ${before[i].y - now.y}px)` }, { transform: "none" }],
+          { duration: 600, easing: "cubic-bezier(0.77, 0, 0.175, 1)" });
+      });
     }
 
     document.addEventListener("DOMContentLoaded", initApp);
