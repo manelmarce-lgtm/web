@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passive Voice Practice App</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font for calm, high-readability typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (4 VIEWS + ALWAYS-VISIBLE RESET BUTTON)            -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm overflow-x-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+
+        <!-- Brand & Case Badge -->
+        <div class="flex items-center justify-between gap-3 shrink-0">
+          <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-indigo-700 transition shrink-0">
+              EN
+            </div>
+            <div>
+              <span id="nav-app-title" class="block font-bold text-slate-900 text-sm sm:text-base leading-tight whitespace-nowrap">
+                Passive Voice Practice App
+              </span>
+              <span id="nav-app-subtitle" class="block text-xs text-slate-500 font-medium whitespace-nowrap">
+                Case 13 · Present &amp; Past Passive
+              </span>
+            </div>
+          </button>
+
+          <!-- Mobile Reset Button -->
+          <button onclick="openResetModal()" class="lg:hidden px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition shrink-0 whitespace-nowrap">
+            Reset
+          </button>
+        </div>
+
+        <!-- 4 Main Navigation Tabs -->
+        <nav class="flex flex-wrap items-center gap-1 sm:gap-1.5 shrink-0" aria-label="Main Navigation">
+          <button onclick="navigateTo('home')" id="nav-btn-home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
+            Home
+          </button>
+          <button onclick="navigateTo('learn')" id="nav-btn-learn" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
+            Learn
+          </button>
+          <button onclick="navigateTo('minigames')" id="nav-btn-minigames" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
+            Minigames
+          </button>
+          <button onclick="navigateTo('progress')" id="nav-btn-progress" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap flex items-center gap-1.5">
+            <span>Progress</span>
+            <span id="nav-mistake-badge" class="hidden px-1.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0</span>
+          </button>
+        </nav>
+
+        <!-- Desktop Score Pill & Always-Visible Reset Button -->
+        <div class="hidden lg:flex items-center gap-3 shrink-0">
+          <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 whitespace-nowrap">
+            <span>Score: <strong id="header-score" class="text-indigo-700">0</strong></span>
+            <span class="text-slate-300">|</span>
+            <span>Answered: <strong id="header-answered" class="text-slate-800">0</strong></span>
+            <span class="text-slate-300">|</span>
+            <span>Accuracy: <strong id="header-accuracy" class="text-emerald-700">0%</strong></span>
+          </div>
+          <button onclick="openResetModal()" class="px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition whitespace-nowrap">
+            Restart / Reset Progress
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME                                                        -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="view-section fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-64 h-64 bg-indigo-50 rounded-full opacity-70 pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span id="home-badge-subtitle" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold uppercase tracking-wider">
+              Case 13 · Present &amp; Past Passive
+            </span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+              14 Items &middot; Local Storage
+            </span>
+          </div>
+          <h1 id="home-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+            Passive Voice Practice App
+          </h1>
+          <p id="home-subtitle" class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+            Learn and Practice English Passive Voice
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="navigateTo('learn')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+              Learn
+            </button>
+            <button onclick="navigateTo('minigames')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+              Minigames
+            </button>
+            <button onclick="navigateTo('progress')" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm transition">
+              Progress
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Score</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="home-stat-correct" class="text-3xl font-extrabold text-indigo-600">0</span>
+            <span class="text-sm text-slate-500">/ <span id="home-stat-attempts">0</span> answered</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed Items</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="home-stat-mastered" class="text-3xl font-extrabold text-emerald-600">0</span>
+            <span class="text-sm text-slate-500">/ 14 items</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Missed Items</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="home-stat-mistakes" class="text-3xl font-extrabold text-amber-600">0</span>
+            <span class="text-sm text-slate-500">to retry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Modes Overview Cards -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-slate-900">Practice Modes</h2>
+          <button onclick="navigateTo('minigames')" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+            Open Minigames &rarr;
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="startGameFromHome('detective')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-sky-400 hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold mb-3">14 Cases</span>
+              <h3 class="font-bold text-slate-900 mb-1">Passive Detective</h3>
+              <p class="text-xs text-slate-500">Identify the passive tense and sentence pattern.</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-sky-700">Start &rarr;</span>
+          </button>
+
+          <button onclick="startGameFromHome('transformation')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-400 hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">5 Items</span>
+              <h3 class="font-bold text-slate-900 mb-1">Active &rarr; Passive</h3>
+              <p class="text-xs text-slate-500">Active-to-passive transformations (Present &amp; Past).</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-indigo-600">Start &rarr;</span>
+          </button>
+
+          <button onclick="startGameFromHome('form')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-amber-400 hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold mb-3">9 Items</span>
+              <h3 class="font-bold text-slate-900 mb-1">Passive Form</h3>
+              <p class="text-xs text-slate-500">Present and past passive forms, negatives &amp; questions.</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-amber-700">Start &rarr;</span>
+          </button>
+
+          <button onclick="startGameFromHome('random')" class="text-left bg-white rounded-2xl border border-slate-200 p-5 hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">14 Items · Shuffled</span>
+              <h3 class="font-bold text-slate-900 mb-1">Random Mix</h3>
+              <p class="text-xs text-slate-500">Randomized order across transformations and passive forms.</p>
+            </div>
+            <span class="mt-4 text-xs font-semibold text-emerald-600">Start &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: LEARN (5 EDITABLE PLACEHOLDER SLOTS)                        -->
+    <!-- =================================================================== -->
+    <section id="view-learn" class="view-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Learn</h1>
+          <p class="text-xs text-slate-500 mt-1">5 study guides &middot; 14 practice items</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-toggle-edit-learn" onclick="toggleLearnEditMode()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Edit Placeholders
+          </button>
+          <button onclick="navigateTo('minigames')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+            Minigames &rarr;
+          </button>
+        </div>
+      </div>
+
+      <div id="learn-sections-container" class="space-y-4">
+        <!-- Dynamically populated by renderLearnView() -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: MINIGAMES                                                   -->
+    <!-- =================================================================== -->
+    <section id="view-minigames" class="view-section hidden fade-in space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Minigames</h1>
+          <p class="text-xs text-slate-500 mt-1">14 items &middot; Immediate feedback &amp; rule check</p>
+        </div>
+
+        <!-- Live Score & Answered Counter -->
+        <div class="flex flex-wrap items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold">
+          <span>Score: <strong id="game-live-score" class="text-indigo-700">0</strong></span>
+          <span class="text-slate-300">|</span>
+          <span>Answered: <strong id="game-live-answered" class="text-slate-900">0</strong></span>
+          <span class="text-slate-300">|</span>
+          <button onclick="restartCurrentSession()" class="text-xs font-semibold text-amber-700 hover:text-amber-900 underline">
+            Restart Session
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Filter Tabs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button onclick="setModeFilter('detective')" id="mode-btn-detective" class="mode-btn p-3 rounded-xl border text-left transition">
+          <div class="font-bold text-sm">Passive Detective</div>
+          <div class="text-xs opacity-75">Tense &amp; pattern check</div>
+        </button>
+        <button onclick="setModeFilter('transformation')" id="mode-btn-transformation" class="mode-btn p-3 rounded-xl border text-left transition">
+          <div class="font-bold text-sm">Active &rarr; Passive (5)</div>
+          <div class="text-xs opacity-75">Items 1–5</div>
+        </button>
+        <button onclick="setModeFilter('form')" id="mode-btn-form" class="mode-btn p-3 rounded-xl border text-left transition">
+          <div class="font-bold text-sm">Passive Form (9)</div>
+          <div class="text-xs opacity-75">Items 6–14</div>
+        </button>
+        <button onclick="setModeFilter('random')" id="mode-btn-random" class="mode-btn p-3 rounded-xl border text-left transition">
+          <div class="font-bold text-sm">Random Mix (14)</div>
+          <div class="text-xs opacity-75">Shuffled challenge</div>
+        </button>
+      </div>
+
+      <!-- Active Game Stage -->
+      <div id="game-stage" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 min-h-[380px]">
+        <!-- Active item renders here -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: PROGRESS                                                    -->
+    <!-- =================================================================== -->
+    <section id="view-progress" class="view-section hidden fade-in space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Progress</h1>
+          <p class="text-xs text-slate-500 mt-1">Stored locally in browser &middot; No account required</p>
+        </div>
+        <button onclick="openResetModal()" class="px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition self-start sm:self-auto">
+          Restart All Progress
+        </button>
+      </div>
+
+      <!-- Score, Accuracy & Progress Bar Across All 14 Items -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Overall Score &amp; Accuracy</h2>
+            <p class="text-xs text-slate-500 mt-0.5"><span id="prog-completed-count">0</span> of 14 items completed</p>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="text-center">
+              <span id="prog-correct" class="block text-2xl font-extrabold text-indigo-600">0</span>
+              <span class="text-xs text-slate-500 font-medium">Score</span>
+            </div>
+            <div class="text-center">
+              <span id="prog-attempts" class="block text-2xl font-extrabold text-slate-700">0</span>
+              <span class="text-xs text-slate-500 font-medium">Answered</span>
+            </div>
+            <div class="text-center">
+              <span id="prog-accuracy" class="block text-2xl font-extrabold text-emerald-600">0%</span>
+              <span class="text-xs text-slate-500 font-medium">Accuracy</span>
+            </div>
+          </div>
+        </div>
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="prog-overall-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown: Present Passive vs Past Passive -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 mb-3">By Tense: Present Passive vs. Past Passive</h2>
+        <div id="prog-tense-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by renderProgressView() -->
+        </div>
+      </div>
+
+      <!-- Breakdown: By Exercise Type -->
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 mb-3">By Exercise Type</h2>
+        <div id="prog-category-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by renderProgressView() -->
+        </div>
+      </div>
+
+      <!-- Missed Items to Retry -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Missed Items to Retry</h2>
+            <p class="text-xs text-slate-500 mt-0.5"><span id="prog-missed-count">0</span> saved</p>
+          </div>
+          <button id="btn-clear-mistakes" onclick="clearAllMistakes()" class="hidden px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition self-start sm:self-auto">
+            Clear Missed Items
+          </button>
+        </div>
+        <div id="mistakes-list-container" class="space-y-4">
+          <!-- Populated by renderProgressView() -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span id="footer-title">Passive Voice Practice App</span>
+      <span id="footer-subtitle">Case 13 · Present &amp; Past Passive</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM RESET CONFIRMATION MODAL (No browser alert/confirm)            -->
+  <!-- ===================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Restart All Progress?</h3>
+      <p class="text-sm text-slate-600 mb-6">
+        Score, completed items, and missed items will be reset to zero.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition">
+          Cancel
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition">
+          Restart All Progress
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+       1. CENTRAL CONFIGURATION OBJECT
+       ======================================================================= */
+    const APP_CONTENT = {
+      appTitle: "Passive Voice Practice App",
+      appSubtitle: "Learn and Practice English Passive Voice",
+
+      learnSections: [
+        {
+          id: "Basic Explanation",
+          slotLabel: "1. General Passive Voice Explanation",
+          text: "The <strong class='text-indigo-700'>Passive Voice</strong> is used when the focus is on the <mark class='bg-amber-100 text-amber-900 px-1 rounded'>action or result</mark> rather than the subject performing it. It is formed with a form of <strong class='text-indigo-700'>'to be' + past participle</strong> ('is eaten', 'was written'). In a passive sentence, the grammatical subject <mark class='bg-amber-100 text-amber-900 px-1 rounded'>receives the action</mark> instead of doing it, and the agent is often omitted when it is <mark class='bg-amber-100 text-amber-900 px-1 rounded'>unknown, obvious, or unimportant</mark>. For regular verbs, the past participle ends in <strong class='text-slate-900'>'-ed'</strong>, while irregular verbs use their specific past participle form (such as 'written', 'built', 'sent', or 'taken')."
+        },
+        {
+          id: "present-passive",
+          slotLabel: "2. Present Passive Form",
+          text: "The <strong class='text-indigo-700'>Present Passive</strong> is used for habits, general truths, processes, or facts in the present when the focus is on the action.<br><strong>Affirmative:</strong> [Subject] + <strong class='text-indigo-700'>[am/is/are]</strong> + <strong class='text-indigo-700'>[past participle]</strong> (+ by + [agent]). Ex.: 'The repository is updated every afternoon.'<br><strong>Negative:</strong> [Subject] + <strong class='text-indigo-700'>[am not / isn't / aren't]</strong> + <strong class='text-indigo-700'>[past participle]</strong>. Ex.: 'Unreviewed pull requests aren't merged into main.'<br><strong>Questions:</strong> <strong class='text-indigo-700'>[Am/Is/Are]</strong> + [subject] + <strong class='text-indigo-700'>[past participle]</strong>? (or [Wh-word] + [am/is/are] + [subject] + [past participle]?). Ex.: 'Are all edge cases checked before release?'"
+        },
+        {
+          id: "past-passive",
+          slotLabel: "3. Past Passive Form",
+          text: "The <strong class='text-indigo-700'>Past Passive</strong> is used for completed actions or events in the past when the action or outcome matters more than who performed it.<br><strong>Affirmative:</strong> [Subject] + <strong class='text-indigo-700'>[was/were]</strong> + <strong class='text-indigo-700'>[past participle]</strong> (+ by + [agent]). Ex.: 'The prototype was tested yesterday.'<br><strong>Negative:</strong> [Subject] + <strong class='text-indigo-700'>[wasn't / weren't]</strong> + <strong class='text-indigo-700'>[past participle]</strong>. Ex.: 'The refactor wasn't finished before the demo.'<br><strong>Questions:</strong> <strong class='text-indigo-700'>[Was/Were]</strong> + [subject] + <strong class='text-indigo-700'>[past participle]</strong>? (or [Wh-word] + [was/were] + [subject] + [past participle]?). Ex.: 'Were the handover notes sent on time?'"
+        },
+        {
+          id: "when-suitable",
+          slotLabel: "4. When Passive Is Suitable",
+          text: "Passive voice is especially suitable when the doer of the action is <mark class='bg-amber-100 text-amber-900 px-1 rounded'>unknown, unimportant, or already clear</mark> from context, as well as in <strong class='text-indigo-700'>formal, technical, or scientific writing</strong> where processes and results take priority. Include <strong class='text-indigo-700'>'by + agent'</strong> only when naming who did the action adds useful information. For example: 'The experiment was conducted successfully' focuses on the experiment rather than the person who ran it."
+        },
+        {
+          id: "active-to-passive",
+          slotLabel: "5. Active-to-Passive Transformation Guide",
+          text: "To transform an active sentence into passive voice, follow these steps:<br>1) Identify the <strong class='text-indigo-700'>subject, verb (and tense), and object</strong> in the active sentence.<br>2) Move the <strong class='text-indigo-700'>object</strong> of the active sentence to the <strong class='text-indigo-700'>subject position</strong> of the passive sentence.<br>3) Use <strong class='text-indigo-700'>'to be'</strong> in the same tense as the active verb ('am/is/are' for present, 'was/were' for past) + the <strong class='text-indigo-700'>past participle</strong> of the main verb (keeping negatives on 'to be' and inverting 'to be' before the subject in questions).<br>4) Add <strong class='text-indigo-700'>'by + agent'</strong> only if it adds relevant information.<br>For example: 'The teacher explains the lesson' becomes 'The lesson is explained by the teacher.'"
+        }
+      ],
+
+      // 14 items:
+      // - Items 1–5: category "transformation" (mix of "present" and "past")
+      // - Items 6–14: category "form" (mix of "present" and "past")
+      items: [
+        // --- ACTIVE-TO-PASSIVE TRANSFORMATIONS (Items 1–5) ---
+        {
+          id: 1,
+          category: "transformation",
+          tense: "present",
+          activeSentence: "David designs the user interface for the learning app.",
+          targetPassive: "The user interface is designed by David.",
+          correctVerbForm: "is designed",
+          verbFormFeedbackSlot: "The correct passive verb form is 'is designed' because the subject 'the user interface' is singular and the action is happening in the present tense.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the user interface being designed, rather than on David performing the action.",
+          ruleCheckSlot: "To form the present passive, we use 'is' (for singular subjects) + past participle of the main verb. In this case, 'design' becomes 'is designed'."
+        },
+        {
+          id: 2,
+          category: "transformation",
+          tense: "past",
+          activeSentence: "Sanchez approved the final specifications on Monday.",
+          targetPassive: "The final specifications were approved by Sanchez on Monday.",
+          correctVerbForm: "were approved",
+          verbFormFeedbackSlot: "The correct passive verb form is 'were approved' because the subject 'the final specifications' is plural and the action happened in the past tense.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the final specifications being approved, rather than on Sanchez performing the action.",
+          ruleCheckSlot: "To form the past passive, we use 'were' (for plural subjects) + past participle of the main verb. In this case, 'approve' becomes 'were approved'."
+        },
+        {
+          id: 3,
+          category: "transformation",
+          tense: "present",
+          activeSentence: "Does Raul check all edge cases before the app goes live?",
+          targetPassive: "Are all edge cases checked by Raul before the app goes live?",
+          correctVerbForm: "are checked",
+          verbFormFeedbackSlot: "The correct passive verb form is 'are checked' because the subject 'all edge cases' is plural and the action happens regularly in the present tense.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on whether the edge cases are checked, rather than on Raul performing the action.",
+          ruleCheckSlot: "In present passive yes/no questions, put 'Am/Is/Are' before the subject + past participle. Since 'all edge cases' is plural, we use 'Are ... checked'."
+        },
+        {
+          id: 4,
+          category: "transformation",
+          tense: "past",
+          activeSentence: "Fran did not make any progress because he hadn't started the website yet.",
+          targetPassive: "No progress was made by Fran because he hadn't started the website yet.",
+          correctVerbForm: "was made",
+          verbFormFeedbackSlot: "The correct passive verb form is 'was made' (with 'No progress' as the negative subject) because 'progress' is uncountable/singular and the action happened in the past.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the lack of progress made, rather than on Fran performing the action.",
+          ruleCheckSlot: "To form the past passive with a singular or uncountable subject, use 'was' + past participle. 'Make' is irregular, so its past participle is 'made'."
+        },
+        {
+          id: 5,
+          category: "transformation",
+          tense: "present",
+          activeSentence: "Jeremy does not merge unreviewed pull requests into the main branch.",
+          targetPassive: "Unreviewed pull requests are not merged into the main branch by Jeremy.",
+          correctVerbForm: "are not merged",
+          verbFormFeedbackSlot: "The correct passive verb form is 'are not merged' (or 'aren't merged') because the subject 'unreviewed pull requests' is plural and the sentence is negative in the present tense.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on unreviewed pull requests not being merged into the main branch, rather than on Jeremy.",
+          ruleCheckSlot: "To form a negative present passive with a plural subject, use 'are not' / 'aren't' + past participle. 'Merge' is regular, so its past participle is 'merged'."
+        },
+
+        // --- PRESENT & PAST PASSIVE FORM ITEMS (Items 6–14) ---
+        {
+          id: 6,
+          category: "form",
+          tense: "present",
+          promptSentence: "New updates _____ (release) every month.",
+          options: ["are released", "are created", "are implemented"],
+          correctOptionIndex: 0,
+          correctVerbForm: "are released",
+          verbFormFeedbackSlot: "The correct passive verb form is 'are released' because the subject 'New updates' is plural and the action happens regularly in the present tense.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the new updates being released, rather than on who releases them.",
+          ruleCheckSlot: "To form the present passive with a plural subject, use 'are' + past participle. For 'release', the past participle is 'released'."
+        },
+        {
+          id: 7,
+          category: "form",
+          tense: "past",
+          promptSentence: "The windows _____ (break) during the storm.",
+          options: ["were broken", "were sealed", "were closed"],
+          correctOptionIndex: 0,
+          correctVerbForm: "were broken",
+          verbFormFeedbackSlot: "The correct passive verb form is 'were broken' because the subject 'The windows' is plural and the action happened in the past.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the windows being broken, rather than on the cause or agent.",
+          ruleCheckSlot: "To form the past passive with a plural subject, use 'were' + past participle. 'Break' is irregular, so its past participle is 'broken'."
+        },
+        {
+          id: 8,
+          category: "form",
+          tense: "present",
+          promptSentence: "Are all security checks _______ (complete) before the app is updated?",
+          options: ["completed", "being completed", "completing"],
+          correctOptionIndex: 0,
+          correctVerbForm: "completed",
+          verbFormFeedbackSlot: "The correct participle here is 'completed' because 'Are all security checks' already provides the present passive auxiliary 'Are' before the plural subject.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on whether the security checks are finished, rather than on who checks them.",
+          ruleCheckSlot: "In present passive yes/no questions, the structure is 'Are + [plural subject] + [past participle]'. Since 'Are' is already at the start, only 'completed' goes in the gap."
+        },
+        {
+          id: 9,
+          category: "form",
+          tense: "past",
+          promptSentence: "Why wasn't Sanchez _____ (tell) that the local backup had failed before the demo started?",
+          options: ["told", "telling", "tell"],
+          correctOptionIndex: 0,
+          correctVerbForm: "told",
+          verbFormFeedbackSlot: "The correct passive verb form is 'told' because 'wasn't' is already there and passive voice requires the past participle of 'tell' ('told').",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on Sanchez receiving or missing the information, rather than on who forgot to tell him.",
+          ruleCheckSlot: "In past passive negative questions, use 'wasn't/weren't + [subject] + [past participle]'. The past participle of 'tell' is 'told'."
+        },
+        {
+          id: 10,
+          category: "form",
+          tense: "present",
+          promptSentence: "Are students ________ (offer) enough guidance when they choose unfamiliar tools for their prototype?",
+          options: ["offered", "being offered", "offering"],
+          correctOptionIndex: 0,
+          correctVerbForm: "offered",
+          verbFormFeedbackSlot: "The correct participle here is 'offered' because 'Are students' already supplies the present passive auxiliary 'Are' before the plural subject.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the students receiving guidance during tool selection, rather than on who offers it.",
+          ruleCheckSlot: "In present passive questions with 'Are + [plural subject]', complete the passive verb with the past participle 'offered'."
+        },
+        {
+          id: 11,
+          category: "form",
+          tense: "present",
+          promptSentence: "Unreviewed pull requests _____ (not merge) into the main branch by Jeremy.",
+          options: ["aren't merged", "don't merge", "isn't merged"],
+          correctOptionIndex: 0,
+          correctVerbForm: "aren't merged",
+          verbFormFeedbackSlot: "The correct passive verb form is 'aren't merged' because 'Unreviewed pull requests' is plural and the sentence is negative in the present simple passive.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the focus is on the pull requests not being merged into the main branch.",
+          ruleCheckSlot: "To form a negative present passive with a plural subject, use 'aren't' (are not) + past participle. 'Merge' is regular, so its past participle is 'merged'."
+        },
+        {
+          id: 12,
+          category: "form",
+          tense: "past",
+          promptSentence: "The navigation bar _____ (already redesign) by David before the second review.",
+          options: ["was already redesigned", "were already redesigned", "already redesigns"],
+          correctOptionIndex: 0,
+          correctVerbForm: "was already redesigned",
+          verbFormFeedbackSlot: "The correct passive verb form is 'was already redesigned' because 'The navigation bar' is singular and the event took place in the past.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the emphasis is on the navigation bar already being in its redesigned state before the second review.",
+          ruleCheckSlot: "To form a past passive with a singular subject, use 'was' + past participle. Adverbs like 'already' normally sit between 'was/were' and the past participle."
+        },
+        {
+          id: 13,
+          category: "form",
+          tense: "present",
+          promptSentence: "Sensitive user passwords _____ (never store) in plain text.",
+          options: ["are never stored", "is never stored", "never store"],
+          correctOptionIndex: 0,
+          correctVerbForm: "are never stored",
+          verbFormFeedbackSlot: "The correct passive verb form is 'are never stored' because 'Sensitive user passwords' is plural and the statement describes a general present rule.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because security rules focus on what happens to the data, rather than on who stores it.",
+          ruleCheckSlot: "Use 'are + never + [past participle]' for a habitual present passive statement with a plural subject. The past participle of 'store' is 'stored'."
+        },
+        {
+          id: 14,
+          category: "form",
+          tense: "past",
+          promptSentence: "Were the handover notes _____ (send) to Raul before the deadline expired?",
+          options: ["sent", "send", "sending"],
+          correctOptionIndex: 0,
+          correctVerbForm: "sent",
+          verbFormFeedbackSlot: "The correct participle here is 'sent' because the past passive question already begins with 'Were' and 'sent' is the irregular past participle of 'send'.",
+          suitabilityFeedbackSlot: "Passive voice is suitable here because the question asks about the completion of sending the notes on time rather than focusing on the sender.",
+          ruleCheckSlot: "In past passive questions ('Were + [subject] + [past participle]?'), use the past participle of the main verb. For 'send', the past participle is 'sent'."
+        }
+      ]
+    };
+
+    /* =======================================================================
+       2. BADGES & STYLING HELPERS
+       ======================================================================= */
+    const TENSE_META = {
+      present: {
+        label: "Present Passive",
+        badge: "bg-sky-100 text-sky-800 border-sky-200",
+        bar: "bg-sky-500",
+        text: "text-sky-700"
+      },
+      past: {
+        label: "Past Passive",
+        badge: "bg-violet-100 text-violet-800 border-violet-200",
+        bar: "bg-violet-500",
+        text: "text-violet-700"
+      }
+    };
+
+    const CATEGORY_META = {
+      transformation: {
+        label: "Active → Passive",
+        badge: "bg-indigo-100 text-indigo-800 border-indigo-200",
+        bar: "bg-indigo-500",
+        text: "text-indigo-700"
+      },
+      form: {
+        label: "Passive Form",
+        badge: "bg-amber-100 text-amber-800 border-amber-200",
+        bar: "bg-amber-500",
+        text: "text-amber-700"
+      }
+    };
+
+    function getTenseBadgeHTML(tense) {
+      const m = TENSE_META[tense];
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${m.badge}">${m.label}</span>`;
+    }
+
+    function getCategoryBadgeHTML(category) {
+      const m = CATEGORY_META[category];
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${m.badge}">${m.label}</span>`;
+    }
+
+    function getItemPromptText(item) {
+      if (modeFilter === "detective") return getDetectiveSentence(item);
+      if (item.category === "transformation") return item.activeSentence;
+      return item.promptSentence;
+    }
+
+    function getRuleCheckHTML(item, panelId) {
+      return `
+        <div id="${panelId}" class="hidden mt-3 p-4 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm space-y-2 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-slate-900">Check the Rule</span>
+            <div class="flex items-center gap-1.5">
+              ${getTenseBadgeHTML(item.tense)}
+              ${getCategoryBadgeHTML(item.category)}
+            </div>
+          </div>
+          <p class="p-3 rounded-lg bg-slate-50 border border-dashed border-slate-300 text-slate-700">
+            ${item.ruleCheckSlot}
+          </p>
+        </div>
+      `;
+    }
+
+    function toggleRulePanel(panelId) {
+      const el = document.getElementById(panelId);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    /* =======================================================================
+       3. LOCAL STORAGE STATE (NO ACCOUNTS, NO PERSONAL DATA)
+       ======================================================================= */
+    const STORAGE_KEY = "case13_passive_voice_progress_v1";
+
+    const DEFAULT_STATE = {
+      totalCorrect: 0,
+      totalAttempts: 0,
+      completedItemIds: [],
+      mistakes: []
+    };
+
+    let progressState = loadState();
+    let currentView = "home";
+    let modeFilter = "detective"; // 'detective' | 'transformation' | 'form' | 'random'
+    let learnEditMode = false;
+
+    let sessionState = {
+      items: [],
+      index: 0,
+      score: 0,
+      answeredCount: 0,
+      answeredCurrent: false,
+      isCorrect: false,
+      userAnswer: "",
+      selectedOptionIdx: null,
+      typedTransformation: "",
+      revealedTarget: false,
+      detectiveSelectedTense: null,
+      detectiveSelectedPattern: null,
+      detectivePatternOptions: [],
+      detectiveCorrectPattern: "",
+      finished: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (err) {
+        console.warn("Unable to read local progress:", err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (err) {
+        console.warn("Unable to save local progress:", err);
+      }
+      updateHeaderAndGameStats();
+    }
+
+    function recordItemResult(item, isCorrect, userAnswerText) {
+      progressState.totalAttempts++;
+      sessionState.answeredCount++;
+
+      if (isCorrect) {
+        progressState.totalCorrect++;
+        sessionState.score++;
+        if (!progressState.completedItemIds.includes(item.id)) {
+          progressState.completedItemIds.push(item.id);
+        }
+      } else {
+        progressState.mistakes.unshift({
+          uid: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          itemId: item.id,
+          tense: item.tense,
+          category: item.category,
+          prompt: getItemPromptText(item),
+          userAnswer: userAnswerText || "—",
+          correctVerbForm: item.correctVerbForm,
+          verbFormFeedbackSlot: item.verbFormFeedbackSlot,
+          suitabilityFeedbackSlot: item.suitabilityFeedbackSlot,
+          ruleCheckSlot: item.ruleCheckSlot
+        });
+      }
+      saveState();
+    }
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getItemsForMode(mode) {
+      if (mode === "random" || mode === "detective") return shuffleArray(APP_CONTENT.items);
+      return APP_CONTENT.items.filter(item => item.category === mode);
+    }
+
+    function prepareDetectiveItemState(item) {
+      sessionState.detectiveSelectedTense = null;
+      sessionState.detectiveSelectedPattern = null;
+      if (!item) {
+        sessionState.detectivePatternOptions = [];
+        sessionState.detectiveCorrectPattern = "";
+        return;
+      }
+      const sentence = getDetectiveSentence(item);
+      const patternData = getDetectivePatternOptions(sentence);
+      sessionState.detectivePatternOptions = patternData.options;
+      sessionState.detectiveCorrectPattern = patternData.correctLabel;
+    }
+
+    /* =======================================================================
+       4. INITIALIZATION & NAVIGATION
+       ======================================================================= */
+    function initApp() {
+      document.title = APP_CONTENT.appTitle;
+      document.getElementById("nav-app-title").textContent = APP_CONTENT.appTitle;
+      document.getElementById("footer-title").textContent = APP_CONTENT.appTitle;
+      document.getElementById("home-title").textContent = APP_CONTENT.appTitle;
+      document.getElementById("home-subtitle").textContent = APP_CONTENT.appSubtitle;
+
+      renderLearnView();
+      initSession(modeFilter);
+      updateHeaderAndGameStats();
+      navigateTo("home");
+    }
+
+    function navigateTo(viewName) {
+      currentView = viewName;
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "font-semibold");
+        btn.classList.add("text-slate-600", "hover:bg-slate-100");
+      });
+      const activeBtn = document.getElementById(`nav-btn-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-indigo-50", "text-indigo-700", "font-semibold");
+        activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
+      }
+
+      if (viewName === "home") updateHomeStats();
+      if (viewName === "minigames") {
+        updateModeButtonsUI();
+        renderGameStage();
+      }
+      if (viewName === "progress") renderProgressView();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startGameFromHome(modeKey) {
+      modeFilter = modeKey;
+      initSession(modeKey);
+      navigateTo("minigames");
+    }
+
+    function updateHeaderAndGameStats() {
+      const acc = progressState.totalAttempts > 0
+        ? Math.round((progressState.totalCorrect / progressState.totalAttempts) * 100)
+        : 0;
+
+      document.getElementById("header-score").textContent = progressState.totalCorrect;
+      document.getElementById("header-answered").textContent = progressState.totalAttempts;
+      document.getElementById("header-accuracy").textContent = `${acc}%`;
+
+      document.getElementById("game-live-score").textContent = sessionState.score;
+      document.getElementById("game-live-answered").textContent = sessionState.answeredCount;
+
+      const badge = document.getElementById("nav-mistake-badge");
+      const count = progressState.mistakes.length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function updateHomeStats() {
+      document.getElementById("home-stat-correct").textContent = progressState.totalCorrect;
+      document.getElementById("home-stat-attempts").textContent = progressState.totalAttempts;
+      document.getElementById("home-stat-mastered").textContent = progressState.completedItemIds.length;
+      document.getElementById("home-stat-mistakes").textContent = progressState.mistakes.length;
+    }
+
+    /* =======================================================================
+       5. LEARN VIEW (5 EDITABLE SECTIONS)
+       ======================================================================= */
+    function toggleLearnEditMode() {
+      learnEditMode = !learnEditMode;
+      const btn = document.getElementById("btn-toggle-edit-learn");
+      if (btn) {
+        btn.textContent = learnEditMode ? "Done Editing" : "Edit Placeholders";
+      }
+      renderLearnView();
+    }
+
+    function updateLearnSlotText(sectionId, newValue) {
+      const sec = APP_CONTENT.learnSections.find(s => s.id === sectionId);
+      if (sec) sec.text = newValue;
+    }
+
+    function renderLearnView() {
+      const container = document.getElementById("learn-sections-container");
+      container.innerHTML = APP_CONTENT.learnSections.map(sec => `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">${sec.slotLabel}</h2>
+            ${learnEditMode ? `<span class="text-xs font-semibold text-indigo-600">Editing</span>` : ""}
+          </div>
+          ${learnEditMode ? `
+            <textarea rows="4"
+              oninput="updateLearnSlotText('${sec.id}', this.value)"
+              class="w-full p-3.5 rounded-xl border border-indigo-300 bg-indigo-50/30 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${sec.text}</textarea>
+          ` : `
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+              ${sec.text}
+            </div>
+          `}
+        </article>
+      `).join("");
+    }
+
+    /* =======================================================================
+       6. MINIGAMES VIEW (14 ITEMS, MODES, IMMEDIATE FEEDBACK & RULE CHECK)
+       ======================================================================= */
+    function setModeFilter(mode) {
+      modeFilter = mode;
+      initSession(mode);
+      updateModeButtonsUI();
+      renderGameStage();
+    }
+
+    function restartCurrentSession() {
+      initSession(modeFilter);
+      renderGameStage();
+    }
+
+    function initSession(mode) {
+      const items = getItemsForMode(mode);
+      sessionState = {
+        items,
+        index: 0,
+        score: 0,
+        answeredCount: 0,
+        answeredCurrent: false,
+        isCorrect: false,
+        userAnswer: "",
+        selectedOptionIdx: null,
+        typedTransformation: "",
+        revealedTarget: false,
+        detectiveSelectedTense: null,
+        detectiveSelectedPattern: null,
+        detectivePatternOptions: [],
+        detectiveCorrectPattern: "",
+        finished: false
+      };
+      prepareDetectiveItemState(items[0]);
+      updateHeaderAndGameStats();
+    }
+
+    function updateModeButtonsUI() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.remove("bg-indigo-600", "text-white", "border-indigo-600", "shadow-sm");
+        btn.classList.add("bg-white", "text-slate-700", "border-slate-200", "hover:border-indigo-300");
+      });
+      const activeBtn = document.getElementById(`mode-btn-${modeFilter}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-indigo-600", "text-white", "border-indigo-600", "shadow-sm");
+        activeBtn.classList.remove("bg-white", "text-slate-700", "border-slate-200", "hover:border-indigo-300");
+      }
+    }
+
+    function renderGameStage() {
+      const stage = document.getElementById("game-stage");
+      const total = sessionState.items.length;
+
+      if (sessionState.finished || total === 0) {
+        stage.innerHTML = `
+          <div class="text-center py-8 max-w-md mx-auto space-y-4">
+            <div class="w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-extrabold mx-auto">
+              ${sessionState.score}/${total}
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900">Session Complete</h2>
+            <p class="text-sm text-slate-600">Score: <strong>${sessionState.score}</strong> / <strong>${total}</strong></p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="restartCurrentSession()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+                Restart Session
+              </button>
+              <button onclick="navigateTo('progress')" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                Progress
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = sessionState.items[sessionState.index];
+      const pct = Math.round((sessionState.index / total) * 100);
+
+      stage.innerHTML = `
+        <div class="space-y-6">
+          <!-- Top Item Progress Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-500">Item ${sessionState.index + 1} of ${total}</span>
+              ${modeFilter === "detective" ? "" : getTenseBadgeHTML(item.tense)}
+              ${getCategoryBadgeHTML(item.category)}
+            </div>
+            <button onclick="restartCurrentSession()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
+              Restart Session
+            </button>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <!-- Item Interaction Area -->
+          ${
+            modeFilter === "detective"
+              ? renderDetectiveControls(item)
+              : (item.category === "transformation" ? renderTransformationControls(item) : renderChoiceControls(item))
+          }
+
+          <!-- Immediate Feedback Panel -->
+          ${sessionState.answeredCurrent ? renderFeedbackPanel(item) : ""}
+        </div>
+      `;
+    }
+
+    function getDetectiveSentence(item) {
+      if (item.category === "transformation") {
+        return item.targetPassive;
+      }
+      if (item.promptSentence.includes("_____")) {
+        return item.promptSentence.replace(/_+\s*\([^)]+\)/, item.correctVerbForm);
+      }
+      return item.promptSentence;
+    }
+
+    function getDetectivePatternOptions(sentence) {
+      const s = sentence.toLowerCase();
+      const isQuestion = s.trim().endsWith("?");
+      const isNegative = /\b(not|n't|never)\b/.test(s);
+      const hasAgent = /\bby\s+[a-z]+\b/.test(s);
+
+      let correctLabel = "Affirmative passive (agent omitted)";
+      if (isQuestion) {
+        correctLabel = isNegative
+          ? "Negative passive question (auxiliary before subject)"
+          : "Passive question (auxiliary before subject)";
+      } else if (isNegative) {
+        correctLabel = "Negative passive statement";
+      } else if (hasAgent) {
+        correctLabel = "Affirmative passive with explicit 'by' agent";
+      }
+
+      const pool = [
+        "Affirmative passive with explicit 'by' agent",
+        "Affirmative passive (agent omitted)",
+        "Negative passive statement",
+        "Passive question (auxiliary before subject)",
+        "Negative passive question (auxiliary before subject)"
+      ].filter(opt => opt !== correctLabel);
+
+      const distractors = shuffleArray(pool).slice(0, 2);
+      const options = shuffleArray([correctLabel, ...distractors]);
+
+      return {
+        options,
+        correctLabel
+      };
+    }
+
+    function renderDetectiveControls(item) {
+      const sentence = getDetectiveSentence(item);
+
+      return `
+        <div class="space-y-5">
+          <div class="p-5 rounded-xl bg-slate-900 text-white shadow-sm">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">
+              Case File #${item.id} · Inspect This Sentence
+            </span>
+            <p class="text-lg sm:text-xl font-bold leading-snug">${sentence}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Step 1: Tense -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                1. Which passive tense is used?
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${["present", "past"].map(t => {
+                  const label = t === "present" ? "Present Passive" : "Past Passive";
+                  let cls = "bg-white border-slate-300 hover:border-indigo-400 text-slate-800";
+                  if (sessionState.answeredCurrent) {
+                    if (t === item.tense) {
+                      cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                    } else if (t === sessionState.detectiveSelectedTense) {
+                      cls = "bg-rose-50 border-rose-500 text-rose-900";
+                    } else {
+                      cls = "bg-slate-100 border-slate-200 text-slate-400";
+                    }
+                  } else if (sessionState.detectiveSelectedTense === t) {
+                    cls = "bg-indigo-50 border-indigo-600 text-indigo-900 font-semibold";
+                  }
+                  return `
+                    <button type="button" onclick="pickDetectiveTense('${t}')" ${sessionState.answeredCurrent ? "disabled" : ""}
+                      class="p-3 rounded-xl border-2 text-xs sm:text-sm transition ${cls}">
+                      ${label}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- Step 2: Structure -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                2. Which structure fits best?
+              </div>
+              <div class="space-y-2">
+                ${sessionState.detectivePatternOptions.map(opt => {
+                  let cls = "bg-white border-slate-300 hover:border-indigo-400 text-slate-800";
+                  if (sessionState.answeredCurrent) {
+                    if (opt === sessionState.detectiveCorrectPattern) {
+                      cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                    } else if (opt === sessionState.detectiveSelectedPattern) {
+                      cls = "bg-rose-50 border-rose-500 text-rose-900";
+                    } else {
+                      cls = "bg-slate-100 border-slate-200 text-slate-400";
+                    }
+                  } else if (sessionState.detectiveSelectedPattern === opt) {
+                    cls = "bg-indigo-50 border-indigo-600 text-indigo-900 font-semibold";
+                  }
+                  const escaped = opt.replace(/'/g, "\\'");
+                  return `
+                    <button type="button" onclick="pickDetectivePattern('${escaped}')" ${sessionState.answeredCurrent ? "disabled" : ""}
+                      class="w-full p-3 rounded-xl border-2 text-left text-xs sm:text-sm transition ${cls}">
+                      ${opt}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="submitDetectiveAnswer()" ${sessionState.answeredCurrent ? "disabled" : ""}
+              class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-sm transition">
+              Verify Case
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickDetectiveTense(t) {
+      if (sessionState.answeredCurrent) return;
+      sessionState.detectiveSelectedTense = t;
+      renderGameStage();
+    }
+
+    function pickDetectivePattern(opt) {
+      if (sessionState.answeredCurrent) return;
+      sessionState.detectiveSelectedPattern = opt;
+      renderGameStage();
+    }
+
+    function submitDetectiveAnswer() {
+      if (sessionState.answeredCurrent) return;
+      if (!sessionState.detectiveSelectedTense || !sessionState.detectiveSelectedPattern) return;
+
+      const item = sessionState.items[sessionState.index];
+      const isCorrect =
+        sessionState.detectiveSelectedTense === item.tense &&
+        sessionState.detectiveSelectedPattern === sessionState.detectiveCorrectPattern;
+
+      const summary = `${TENSE_META[sessionState.detectiveSelectedTense].label} · ${sessionState.detectiveSelectedPattern}`;
+      sessionState.answeredCurrent = true;
+      sessionState.isCorrect = isCorrect;
+      sessionState.userAnswer = summary;
+
+      recordItemResult(item, isCorrect, summary);
+      renderGameStage();
+    }
+
+    function renderTransformationControls(item) {
+      return `
+        <div class="space-y-4">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Active Sentence</span>
+            <p class="text-lg font-bold text-slate-900">${item.activeSentence}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="transform-input" class="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Passive Transformation
+            </label>
+            <button type="button" onclick="toggleRevealTarget()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">
+              ${sessionState.revealedTarget ? "Hide Target Passive" : "Show Target Passive"}
+            </button>
+          </div>
+
+          ${sessionState.revealedTarget ? `
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm text-indigo-950">
+              <strong class="uppercase tracking-wider text-xs text-indigo-700 mr-2">Target:</strong>
+              ${item.targetPassive}
+            </div>
+          ` : ""}
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="transform-input" type="text"
+              value="${sessionState.typedTransformation.replace(/"/g, '&quot;')}"
+              ${sessionState.answeredCurrent ? "disabled" : ""}
+              oninput="sessionState.typedTransformation = this.value"
+              onkeydown="if(event.key==='Enter') submitTransformationAnswer()"
+              placeholder="Type the passive sentence..."
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+
+            <button type="button" onclick="submitTransformationAnswer()" ${sessionState.answeredCurrent ? "disabled" : ""}
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-sm transition">
+              Check Transformation
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChoiceControls(item) {
+      return `
+        <div class="space-y-4">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Passive Form</span>
+            <p class="text-lg font-bold text-slate-900">${item.promptSentence}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${item.options.map((opt, idx) => {
+              let cls = "bg-white border-slate-200 hover:border-indigo-400 text-slate-800";
+              if (sessionState.answeredCurrent) {
+                if (idx === item.correctOptionIndex) {
+                  cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                } else if (idx === sessionState.selectedOptionIdx) {
+                  cls = "bg-rose-50 border-rose-500 text-rose-900";
+                } else {
+                  cls = "bg-slate-50 border-slate-200 text-slate-400";
+                }
+              }
+              return `
+                <button type="button" onclick="selectChoiceOption(${idx})" ${sessionState.answeredCurrent ? "disabled" : ""}
+                  class="p-4 rounded-xl border-2 text-left text-sm transition ${cls}">
+                  ${opt}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeedbackPanel(item) {
+      const panelId = `game-rule-panel-${item.id}`;
+      const isLast = sessionState.index + 1 >= sessionState.items.length;
+
+      return `
+        <div class="p-5 rounded-2xl border ${sessionState.isCorrect ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"} space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm ${sessionState.isCorrect ? "text-emerald-800" : "text-rose-800"}">
+              ${sessionState.isCorrect ? "Correct" : "Incorrect"}
+            </span>
+            <div class="flex items-center gap-1.5">
+              ${getTenseBadgeHTML(item.tense)}
+              ${getCategoryBadgeHTML(item.category)}
+            </div>
+          </div>
+
+          ${modeFilter === "detective" ? `
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200 text-xs sm:text-sm text-slate-800">
+              <strong class="block text-xs uppercase tracking-wider text-slate-500 mb-0.5">Expected Case Diagnosis</strong>
+              ${TENSE_META[item.tense].label} · ${sessionState.detectiveCorrectPattern}
+            </div>
+          ` : ""}
+
+          ${item.category === "transformation" ? `
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200 text-xs sm:text-sm text-slate-800">
+              <strong class="block text-xs uppercase tracking-wider text-slate-500 mb-0.5">Target Passive</strong>
+              ${item.targetPassive}
+            </div>
+          ` : ""}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-white/80 border border-slate-200 text-slate-800 space-y-1">
+              <strong class="block text-xs uppercase tracking-wider text-slate-500">Correct Verb Form</strong>
+              <div>${item.correctVerbForm}</div>
+              <div class="text-slate-600 border-t border-slate-100 pt-1">${item.verbFormFeedbackSlot}</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/80 border border-slate-200 text-slate-800 space-y-1">
+              <strong class="block text-xs uppercase tracking-wider text-slate-500">Why Passive Is Suitable</strong>
+              <div>${item.suitabilityFeedbackSlot}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="toggleRulePanel('${panelId}')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+              Check the Rule
+            </button>
+            <button type="button" onclick="nextSessionItem()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+              ${isLast ? "Finish Session" : "Next Item &rarr;"}
+            </button>
+          </div>
+
+          ${getRuleCheckHTML(item, panelId)}
+        </div>
+      `;
+    }
+
+    function toggleRevealTarget() {
+      sessionState.revealedTarget = !sessionState.revealedTarget;
+      renderGameStage();
+    }
+
+    function normalizeForComparison(str) {
+      return str
+        .toLowerCase()
+        .replace(/aren't/g, "are not")
+        .replace(/isn't/g, "is not")
+        .replace(/wasn't/g, "was not")
+        .replace(/weren't/g, "were not")
+        .replace(/[.,!?]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function submitTransformationAnswer() {
+      if (sessionState.answeredCurrent) return;
+      const item = sessionState.items[sessionState.index];
+      const inputEl = document.getElementById("transform-input");
+      const typed = inputEl ? inputEl.value.trim() : sessionState.typedTransformation.trim();
+      sessionState.typedTransformation = typed;
+
+      const normTyped = normalizeForComparison(typed);
+      const normTarget = normalizeForComparison(item.targetPassive);
+      const normVerb = normalizeForComparison(item.correctVerbForm);
+
+      const isMatch = Boolean(normTyped) && (
+        normTyped === normTarget ||
+        normTyped === normVerb ||
+        normTyped.includes(normVerb)
+      );
+
+      sessionState.answeredCurrent = true;
+      sessionState.isCorrect = isMatch;
+      sessionState.userAnswer = typed;
+
+      recordItemResult(item, isMatch, typed);
+      renderGameStage();
+    }
+
+    function selectChoiceOption(idx) {
+      if (sessionState.answeredCurrent) return;
+      const item = sessionState.items[sessionState.index];
+      const isCorrect = idx === item.correctOptionIndex;
+
+      sessionState.answeredCurrent = true;
+      sessionState.selectedOptionIdx = idx;
+      sessionState.isCorrect = isCorrect;
+      sessionState.userAnswer = item.options[idx];
+
+      recordItemResult(item, isCorrect, item.options[idx]);
+      renderGameStage();
+    }
+
+    function nextSessionItem() {
+      if (sessionState.index + 1 < sessionState.items.length) {
+        sessionState.index++;
+        sessionState.answeredCurrent = false;
+        sessionState.isCorrect = false;
+        sessionState.userAnswer = "";
+        sessionState.selectedOptionIdx = null;
+        sessionState.typedTransformation = "";
+        sessionState.revealedTarget = false;
+        prepareDetectiveItemState(sessionState.items[sessionState.index]);
+      } else {
+        sessionState.finished = true;
+        prepareDetectiveItemState(null);
+      }
+      renderGameStage();
+    }
+
+    /* =======================================================================
+       7. PROGRESS VIEW & MISTAKE REVIEW
+       ======================================================================= */
+    function renderProgressView() {
+      const totalItems = APP_CONTENT.items.length;
+      const completedCount = progressState.completedItemIds.length;
+      const pct = Math.round((completedCount / totalItems) * 100);
+      const acc = progressState.totalAttempts > 0
+        ? Math.round((progressState.totalCorrect / progressState.totalAttempts) * 100)
+        : 0;
+
+      document.getElementById("prog-completed-count").textContent = completedCount;
+      document.getElementById("prog-correct").textContent = progressState.totalCorrect;
+      document.getElementById("prog-attempts").textContent = progressState.totalAttempts;
+      document.getElementById("prog-accuracy").textContent = `${acc}%`;
+      document.getElementById("prog-overall-bar").style.width = `${pct}%`;
+
+      const tenseGrid = document.getElementById("prog-tense-grid");
+      tenseGrid.innerHTML = ["present", "past"].map(t => {
+        const meta = TENSE_META[t];
+        const tItems = APP_CONTENT.items.filter(i => i.tense === t);
+        const done = tItems.filter(i => progressState.completedItemIds.includes(i.id)).length;
+        const tPct = tItems.length > 0 ? Math.round((done / tItems.length) * 100) : 0;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900">${meta.label}</span>
+              <span class="text-xs font-bold ${meta.text}">${done} / ${tItems.length} items</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${tPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const catGrid = document.getElementById("prog-category-grid");
+      catGrid.innerHTML = ["transformation", "form"].map(c => {
+        const meta = CATEGORY_META[c];
+        const cItems = APP_CONTENT.items.filter(i => i.category === c);
+        const done = cItems.filter(i => progressState.completedItemIds.includes(i.id)).length;
+        const cPct = cItems.length > 0 ? Math.round((done / cItems.length) * 100) : 0;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm">${meta.label}</span>
+              <span class="text-xs font-bold ${meta.text}">${done} / ${cItems.length}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${cPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const mistakes = progressState.mistakes;
+      document.getElementById("prog-missed-count").textContent = mistakes.length;
+      const clearBtn = document.getElementById("btn-clear-mistakes");
+      if (mistakes.length > 0) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
+
+      const listEl = document.getElementById("mistakes-list-container");
+      if (mistakes.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">No missed items saved.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = mistakes.map(m => {
+        const panelId = `mistake-rule-panel-${m.uid}`;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${getTenseBadgeHTML(m.tense)}
+                ${getCategoryBadgeHTML(m.category)}
+              </div>
+              <button onclick="dismissMistake('${m.uid}')" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
+                Dismiss
+              </button>
+            </div>
+
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${m.prompt}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+                <span class="font-bold block mb-0.5">Your Answer</span>
+                ${m.userAnswer}
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <span class="font-bold block mb-0.5">Correct Verb Form</span>
+                ${m.correctVerbForm}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+                <span class="font-bold text-slate-800 block mb-0.5">Verb Form Feedback</span>
+                ${m.verbFormFeedbackSlot}
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700">
+                <span class="font-bold text-slate-800 block mb-0.5">Why Passive Is Suitable</span>
+                ${m.suitabilityFeedbackSlot}
+              </div>
+            </div>
+
+            <div>
+              <button type="button" onclick="toggleRulePanel('${panelId}')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Check the Rule
+              </button>
+              ${getRuleCheckHTML(m, panelId)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function dismissMistake(uid) {
+      progressState.mistakes = progressState.mistakes.filter(m => m.uid !== uid);
+      saveState();
+      renderProgressView();
+    }
+
+    function clearAllMistakes() {
+      progressState.mistakes = [];
+      saveState();
+      renderProgressView();
+    }
+
+    /* =======================================================================
+       8. RESET CONFIRMATION MODAL
+       ======================================================================= */
+    function openResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById("reset-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmResetProgress() {
+      progressState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeResetModal();
+      initSession(modeFilter);
+
+      if (currentView === "home") updateHomeStats();
+      if (currentView === "minigames") renderGameStage();
+      if (currentView === "progress") renderProgressView();
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
