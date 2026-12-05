@@ -27,7 +27,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:.25rem;background:var(--wash);padding:.3rem;border-radius:99px}
 .nav-btn{padding:.45rem 1.15rem;border-radius:99px;font-weight:500}
 .nav-btn[aria-current]{background:var(--ink);color:#fff}
-#nav-mistake-badge{margin-left:.4rem;background:var(--sun);color:var(--ink);border-radius:99px;padding:0 .45rem;font-size:.8rem}
+.nav-badge{margin-left:.4rem;background:var(--sun);color:var(--ink);border-radius:99px;padding:0 .45rem;font-size:.8rem}
 main.wrap{flex:1;padding-top:1.5rem;padding-bottom:5rem}
 .lead{font-size:1.2rem;color:var(--soft);max-width:36rem;margin-top:.75rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.5rem}
@@ -58,10 +58,10 @@ main.wrap{flex:1;padding-top:1.5rem;padding-bottom:5rem}
 .block{margin-top:5rem}.block>h2{margin-bottom:1.5rem}
 .modes{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
 .modes button{grid-column:span 2;display:flex;flex-direction:column;gap:.6rem;text-align:left;border-radius:1.5rem;padding:1.75rem;min-height:13rem;transition:transform 180ms var(--out)}
-.modes button:nth-child(2){grid-column:span 4;background:var(--ink);color:#fff}
-.modes button:nth-child(3){background:var(--tomato)}
-.modes button:nth-child(4){background:var(--sun)}
-.modes button:nth-child(5){grid-column:span 4;background:var(--wash)}
+.modes button:nth-child(1){grid-column:span 4;background:var(--ink);color:#fff}
+.modes button:nth-child(2){background:var(--tomato)}
+.modes button:nth-child(3){background:var(--sun)}
+.modes button:nth-child(4){grid-column:span 4;background:var(--wash)}
 .modes strong{font:400 clamp(1.8rem,3vw,2.5rem)/1.1 var(--display)}
 .modes span:last-child{margin-top:auto;font-weight:700}
 @media(hover:hover){.modes button:hover{transform:translateY(-4px)}}
@@ -119,8 +119,10 @@ dt{font-weight:700;margin-top:.9rem}dd{max-width:40rem}
 .prompt{font:400 1.5rem/1.4 var(--display)}
 .bad{color:var(--red)}.good{color:#147a3d;font-weight:700}.empty{color:var(--soft)}
 #btn-review{margin-bottom:1.5rem}
-footer{background:var(--ink);color:#fff;font-size:.95rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:2rem;padding-bottom:2rem}
+footer{background:var(--paper);color:var(--soft);font-size:.95rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:2rem;padding-bottom:2rem;align-items:baseline}
+.author{display:flex;align-items:baseline;gap:.75rem;color:var(--ink);font-weight:700}
+.author img{display:block}.author{line-height:1.1}
 dialog{margin:auto;border:0;border-radius:1.5rem;padding:1.75rem;max-width:26rem;width:calc(100% - 2rem);color:var(--ink)}
 dialog::backdrop{background:rgba(22,18,58,.65)}
 @media(max-width:820px){
@@ -149,7 +151,6 @@ body{overflow-x:clip}
 .samples button{color:#fff;border:2px solid #ffffff55;border-radius:99px;padding:.3rem 1rem;font-weight:500}
 .samples button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .why{margin-top:1rem;color:#e4e7ff;min-height:3.2em;max-width:44rem}
-.modes .wide{grid-column:1/-1;background:var(--blue);color:#fff;min-height:10rem}
 .streak{background:var(--sun);border-radius:99px;padding:.15rem .9rem;font-weight:700}
 .clues{margin-top:1.25rem;display:grid;gap:.5rem;justify-items:start}
 .clue{background:#fff;border:2px dashed var(--blue);border-radius:1rem;padding:.6rem 1rem}
@@ -163,6 +164,28 @@ body{overflow-x:clip}
 @media(hover:none){.keys{display:none}}
 .bar i{transition:width 400ms var(--out)}
 .spark{position:fixed;z-index:20;width:.7rem;height:.7rem;border-radius:.2rem;pointer-events:none}@media(max-width:900px){.hero::after{display:none}}
+.quiz{max-width:48rem;background:var(--wash);border-radius:2rem;padding:clamp(1.25rem,4vw,2.5rem);margin-bottom:2rem}
+.quiz fieldset{margin-top:1.75rem}.quiz .choice{display:block;width:100%;margin-bottom:.5rem}
+.quiz .explain{background:#fff;border-radius:.8rem;padding:.6rem 1rem}
+/* v4: navegación entre vistas */
+html{scrollbar-gutter:stable}
+.quiz{scroll-margin-top:1rem}
+nav.has-lens .nav-btn[aria-current]{background:transparent;color:inherit}
+@media(min-width:821px){nav.has-lens{position:relative}}
+.nav-lens{position:absolute;inset:0;pointer-events:none;background:var(--ink);color:#fff;clip-path:inset(0 100% 0 0)}
+.nav-lens.ready{transition:clip-path 240ms var(--out)}
+.nav-lens>span{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:500}
+@media(max-width:820px){.nav-lens{background:#fff;color:var(--ink)}.nav-lens>span{font-size:.9rem}}
+/* solo se anima la vista. El menú queda fuera de la transición para que siga respondiendo a los clics,
+   y la capa animada se recorta para no tapar la cabecera ni el menú inferior del móvil */
+:root{view-transition-name:none}
+.view-section{view-transition-name:page}
+::view-transition{pointer-events:none;clip-path:polygon(0 var(--clip-top,0px),100% var(--clip-top,0px),100% var(--clip-end,200vh),0 var(--clip-end,200vh))}
+::view-transition-group(page){animation:none}
+::view-transition-old(page){mix-blend-mode:normal;animation:page-out 90ms ease-out both}
+::view-transition-new(page){mix-blend-mode:normal;animation:page-in 220ms var(--out) 40ms both}
+@keyframes page-out{from{opacity:1;translate:0 var(--from-y,0)}to{opacity:0;translate:calc(var(--shift,0px) / -2) var(--from-y,0)}}
+@keyframes page-in{from{opacity:0;translate:var(--shift,0px) 0}to{opacity:1;translate:0 0}}
 </style>
 </head>
 <body>
@@ -172,7 +195,7 @@ body{overflow-x:clip}
     <button class="nav-btn" id="nav-btn-home" onclick="navigateTo('home')">Home</button>
     <button class="nav-btn" id="nav-btn-learn" onclick="navigateTo('learn')">Learn</button>
     <button class="nav-btn" id="nav-btn-minigames" onclick="navigateTo('minigames')">Practice</button>
-    <button class="nav-btn" id="nav-btn-progress" onclick="navigateTo('progress')">Progress<span id="nav-mistake-badge" class="hidden">0</span></button>
+    <button class="nav-btn" id="nav-btn-progress" onclick="navigateTo('progress')">Progress<span id="nav-mistake-badge" class="nav-badge hidden">0</span></button>
   </nav>
 </div></header>
 
@@ -208,11 +231,10 @@ body{overflow-x:clip}
     <div class="block">
       <h2>Ways to practise</h2>
       <div class="modes">
-        <button class="wide" onclick="startGameFromHome('build')"><strong>Sentence Builder</strong><span>Put the words in order to make the passive sentence. A good place to start.</span><span>14 sentences</span></button>
         <button onclick="startGameFromHome('detective')"><strong>Passive Detective</strong><span>Identify the tense and the sentence pattern.</span><span>14 sentences</span></button>
-        <button onclick="startGameFromHome('transformation')"><strong>Active to Passive</strong><span>Rewrite active sentences in the passive.</span><span>5 sentences</span></button>
+        <button onclick="startGameFromHome('transformation')"><strong>Active to Passive</strong><span>Put the words in order to turn active sentences into the passive.</span><span>5 sentences</span></button>
         <button onclick="startGameFromHome('form')"><strong>Passive Form</strong><span>Choose the right form, including negatives and questions.</span><span>9 sentences</span></button>
-        <button onclick="startGameFromHome('random')"><strong>Random Mix</strong><span>Rewriting and form exercises in random order.</span><span>14 sentences</span></button>
+        <button onclick="startGameFromHome('random')"><strong>Random Mix</strong><span>Sentence building and form exercises in random order.</span><span>14 sentences</span></button>
       </div>
     </div>
 
@@ -233,6 +255,13 @@ body{overflow-x:clip}
       <ol class="toc" id="learn-index"></ol>
       <div>
         <div id="learn-sections-container"></div>
+        <section class="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Check the theory</h2>
+          <p>Six quick questions about the guides above. You get an explanation after each answer.</p>
+          <div id="quiz-box"></div>
+          <p role="status" id="quiz-score"></p>
+          <button type="button" class="link" onclick="resetQuiz()">Start the test again</button>
+        </section>
         <button class="btn" onclick="navigateTo('minigames')">Practise now</button>
       </div>
     </div>
@@ -241,7 +270,6 @@ body{overflow-x:clip}
   <section id="view-minigames" class="view-section hidden">
     <h1>Practice</h1>
     <div class="modebar">
-      <button class="mode-btn" id="mode-btn-build" onclick="setModeFilter('build')">Sentence Builder</button>
       <button class="mode-btn" id="mode-btn-detective" onclick="setModeFilter('detective')">Passive Detective</button>
       <button class="mode-btn" id="mode-btn-transformation" onclick="setModeFilter('transformation')">Active to Passive</button>
       <button class="mode-btn" id="mode-btn-form" onclick="setModeFilter('form')">Passive Form</button>
@@ -281,7 +309,7 @@ body{overflow-x:clip}
   </section>
 </main>
 
-<footer><div class="wrap"><span id="footer-title">Passive Voice Practice App</span><span>Manel Marce Jimenez</span></div></footer>
+<footer><div class="wrap"><span id="footer-title">Passive Voice Practice App</span><span class="author"><img src="data:image/png;base64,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" width="63" height="36" alt="MMJ">Manel Marce Jimenez</span></div></footer>
 
 <dialog id="reset-modal" aria-labelledby="reset-title">
   <h3 id="reset-title">Reset all progress?</h3>
@@ -638,7 +666,7 @@ body{overflow-x:clip}
     }
 
     function getItemsForMode(mode) {
-      if (mode === "random" || mode === "detective" || mode === "build") return shuffleArray(APP_CONTENT.items);
+      if (mode === "random" || mode === "detective") return shuffleArray(APP_CONTENT.items);
       if (mode === "review") {
         return APP_CONTENT.items.filter(item => progressState.mistakes.some(m => m.itemId === item.id));
       }
@@ -674,6 +702,7 @@ body{overflow-x:clip}
     }
 
     function navigateTo(viewName) {
+      const sameView = viewName === currentView;
       currentView = viewName;
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
       document.getElementById(`view-${viewName}`).classList.remove("hidden");
@@ -683,7 +712,7 @@ body{overflow-x:clip}
       if (viewName === "home") updateHomeStats();
       if (viewName === "minigames") { updateModeButtonsUI(); renderGameStage(); }
       if (viewName === "progress") renderProgressView();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: sameView ? "auto" : "instant" });
     }
 
     function startGameFromHome(modeKey) {
@@ -723,7 +752,8 @@ body{overflow-x:clip}
     function renderLearnView() {
       const title = s => s.slotLabel.replace(/^\d+\.\s*/, "");
       document.getElementById("learn-index").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
-        `<li><button type="button" onclick="document.getElementById('lesson-${i}').scrollIntoView()">${title(s)}</button></li>`).join("");
+        `<li><button type="button" onclick="document.getElementById('lesson-${i}').scrollIntoView()">${title(s)}</button></li>`).join("")
+        + `<li><button type="button" onclick="document.getElementById('quiz-title').scrollIntoView()">Check the theory</button></li>`;
       document.getElementById("learn-sections-container").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
         `<article class="lesson" id="lesson-${i}"><h2>${title(s)}</h2><div>${s.text}</div><h3>Examples</h3><ul class="examples">${s.examples.map(([a, p]) => `<li><span>Active: ${a}</span><strong>Passive: ${p}</strong></li>`).join("")}</ul></article>`).join("");
     }
@@ -804,8 +834,7 @@ body{overflow-x:clip}
         <div class="bar"><i style="width:${pct}%"></i></div>
         ${modeFilter === "detective"
             ? renderDetectiveControls(item)
-            : modeFilter === "build" ? renderBuildControls(item)
-            : (item.category === "transformation" ? renderTransformationControls(item) : renderChoiceControls(item))}
+            : (item.category === "transformation" ? renderBuildControls(item) : renderChoiceControls(item))}
         ${sessionState.answeredCurrent ? renderFeedbackPanel(item) : ""}`;
     }
 
@@ -911,22 +940,6 @@ body{overflow-x:clip}
       renderGameStage();
     }
 
-    function renderTransformationControls(item) {
-      const done = sessionState.answeredCurrent;
-      return `
-        <p class="sentence">${item.activeSentence}</p>
-        <label for="transform-input">Rewrite it in the passive</label>
-        <div class="answer">
-          <input id="transform-input" type="text" autocomplete="off" autocapitalize="sentences"
-            value="${escapeHTML(sessionState.typedTransformation)}" ${done ? "disabled" : ""}
-            oninput="sessionState.typedTransformation = this.value"
-            onkeydown="if(event.key==='Enter') submitTransformationAnswer()">
-          <button type="button" class="btn" onclick="submitTransformationAnswer()" ${done ? "disabled" : ""}>Check answer</button>
-        </div>
-        <button type="button" class="link" onclick="toggleRevealTarget()">${sessionState.revealedTarget ? "Hide the answer" : "Show the answer"}</button>
-        ${sessionState.revealedTarget ? `<p class="reveal">${item.targetPassive}</p>` : ""}`;
-    }
-
     function renderChoiceControls(item) {
       // Opciones barajadas: la correcta ya no aparece siempre la primera
       if (!sessionState.order || sessionState.orderFor !== item.id) {
@@ -948,10 +961,10 @@ body{overflow-x:clip}
       return `
         <div class="feedback ${sessionState.isCorrect ? "ok" : "no"}" role="status">
           <h3>${sessionState.isCorrect ? "Correct" : "Not quite"}</h3>
-          ${!sessionState.isCorrect && item.category === "transformation" && modeFilter !== "detective" && modeFilter !== "build" ? `<p>Your answer: ${escapeHTML(sessionState.userAnswer)}</p><p><strong>${sessionState.hint}</strong></p>` : ""}
+          ${!sessionState.isCorrect && item.category === "transformation" && modeFilter !== "detective" ? `<p>Your answer: ${escapeHTML(sessionState.userAnswer)}</p>` : ""}
           <dl>
             ${modeFilter === "detective" ? `<dt>Answer</dt><dd>${TENSE_META[item.tense].label}: ${sessionState.detectiveCorrectPattern}</dd>` : ""}
-            ${modeFilter === "build" || (item.category === "transformation" && modeFilter !== "detective") ? `<dt>Model answer</dt><dd>${getDetectiveSentence(item)}</dd>` : ""}
+            ${item.category === "transformation" && modeFilter !== "detective" ? `<dt>Model answer</dt><dd>${getDetectiveSentence(item)}</dd>` : ""}
             <dt>Verb form: ${item.correctVerbForm}</dt><dd>${item.verbFormFeedbackSlot}</dd>
             <dt>Why the passive works here</dt><dd>${item.suitabilityFeedbackSlot}</dd>
           </dl>
@@ -963,11 +976,6 @@ body{overflow-x:clip}
         </div>`;
     }
 
-    function toggleRevealTarget() {
-      sessionState.revealedTarget = !sessionState.revealedTarget;
-      renderGameStage();
-    }
-
     function normalizeForComparison(str) {
       return str
         .toLowerCase()
@@ -976,41 +984,6 @@ body{overflow-x:clip}
         .replace(/[.,!?;]/g, "")
         .replace(/\s+/g, " ")
         .trim();
-    }
-
-    // shortcut: solo admite las variantes listadas en "alternatives"; añadir ahí las que falten
-    function checkTransformation(item, typed) {
-      const answer = normalizeForComparison(typed);
-      if ([item.targetPassive, ...(item.alternatives || [])].some(t => normalizeForComparison(t) === answer)) {
-        return { ok: true, hint: "" };
-      }
-      const has = phrase => ` ${answer} `.includes(` ${normalizeForComparison(phrase)} `);
-      const agent = item.targetPassive.match(/\bby \w+/)[0];
-      let hint = "The verb form is right. Check the word order and the rest of the sentence against the model answer.";
-      if (!has(item.correctVerbForm) && item.id !== 3) hint = `Check the verb. You need "${item.correctVerbForm}".`;
-      else if (item.id === 3 && !(has("are") && has("checked"))) hint = 'Check the verb. In this question you need "Are … checked".';
-      else if (!has(agent)) hint = `Say who does the action: add "${agent}".`;
-      return { ok: false, hint };
-    }
-
-    function submitTransformationAnswer() {
-      if (sessionState.answeredCurrent) return;
-      const item = sessionState.items[sessionState.index];
-      const inputEl = document.getElementById("transform-input");
-      const typed = inputEl ? inputEl.value.trim() : sessionState.typedTransformation.trim();
-      sessionState.typedTransformation = typed;
-
-      if (!typed) return;
-      const result = checkTransformation(item, typed);
-      const isMatch = result.ok;
-      sessionState.hint = result.hint;
-
-      sessionState.answeredCurrent = true;
-      sessionState.isCorrect = isMatch;
-      sessionState.userAnswer = typed;
-
-      recordItemResult(item, isMatch, typed);
-      renderGameStage();
     }
 
     function selectChoiceOption(idx) {
@@ -1178,7 +1151,8 @@ body{overflow-x:clip}
     ];
     let sample = 0, passiveShown = false;
     const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const move = (el, frames, opts) => { if (el && !calm()) el.animate(frames, { duration: 350, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards", ...opts }); };
+    let switching = false;
+    const move = (el, frames, opts) => { if (el && !calm() && !switching) el.animate(frames, { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards", ...opts }); };
     const rise = (el, delay = 0) => move(el, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { delay });
 
     function showSample(i) {
@@ -1202,7 +1176,7 @@ body{overflow-x:clip}
       }
     }
 
-    // Constructor de frases: usa la frase pasiva completa de cada uno de los 14 ejercicios
+    // Active to Passive: montar la frase pasiva ordenando palabras
     const words = item => getDetectiveSentence(item).replace(/[.?]$/, "").split(" ");
 
     function renderBuildControls(item) {
@@ -1214,7 +1188,7 @@ body{overflow-x:clip}
       const all = words(item), done = sessionState.answeredCurrent;
       const tile = i => `<button type="button" class="tile" data-i="${i}" onclick="moveTile(${i})" ${done ? "disabled" : ""}>${all[i]}</button>`;
       return `
-        <p class="sentence">${item.category === "transformation" ? item.activeSentence : item.promptSentence}</p>
+        <p class="sentence">${item.activeSentence}</p>
         <p><strong>Build the passive sentence.</strong> Tap the words in order.</p>
         <div class="slot" aria-label="Your sentence">${sessionState.picked.map(tile).join("")}</div>
         <div class="bank" aria-label="Words to use">${sessionState.bank.filter(i => !sessionState.picked.includes(i)).map(tile).join("")}</div>
@@ -1246,7 +1220,7 @@ body{overflow-x:clip}
     // Pistas en dos pasos
     function cluesFor(item) {
       const be = item.tense === "present" ? "am, is or are" : "was or were";
-      const start = modeFilter === "build"
+      const start = item.category === "transformation"
         ? `The sentence starts with “${words(item).slice(0, 2).join(" ")}”.`
         : `The answer starts with “${item.correctVerbForm.slice(0, 4).trim()}”.`;
       return [`This is the ${item.tense} passive: ${be} + past participle. Is the subject singular or plural?`, start];
@@ -1285,7 +1259,7 @@ body{overflow-x:clip}
           ${n < 2 ? `<button type="button" class="link" onclick="showClue()">${n ? "Another clue" : "Give me a clue"}</button>` : ""}</div>`);
       }
       if (newItem) {
-        [...stage.children].forEach((el, i) => rise(el, i * 50));
+        [...stage.children].forEach((el, i) => rise(el, i * 30));
         if (sessionState.finished && sessionState.score > 0) burst();
       }
       if (justAnswered) {
@@ -1300,11 +1274,50 @@ body{overflow-x:clip}
       }
     };
 
+    // Menú: copia en negativo recortada sobre la pestaña activa (técnica clip-path de Emil Kowalski)
+    const menu = document.querySelector("header nav");
+    const lens = Object.assign(document.createElement("div"), { className: "nav-lens" });
+    lens.setAttribute("aria-hidden", "true");
+    menu.classList.add("has-lens");
+    menu.append(lens);
+
+    function syncMenu() {
+      const active = menu.querySelector("[aria-current]");
+      if (!active) return;
+      const box = b => `left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`;
+      lens.innerHTML = [...menu.querySelectorAll("button")]
+        .map(b => `<span style="${box(b)}"><span>${b.innerHTML.replace(/ id="[^"]*"/g, "")}</span></span>`).join("");
+      const { offsetTop: t, offsetLeft: l, offsetWidth: w, offsetHeight: h } = active;
+      lens.style.clipPath = `inset(${t}px ${menu.clientWidth - l - w}px ${menu.clientHeight - t - h}px ${l}px round 99px)`;
+      if (!lens.classList.contains("ready")) requestAnimationFrame(() => lens.classList.add("ready"));
+    }
+    new ResizeObserver(syncMenu).observe(menu);
+    document.fonts.ready.then(syncMenu);
+
+    const baseStats = updateHeaderAndGameStats;
+    updateHeaderAndGameStats = () => { baseStats(); syncMenu(); };
+
+    // Cambio de vista: el contenido se desplaza en la misma dirección que el menú
+    const VIEWS = ["home", "learn", "minigames", "progress"];
+    let wantedView = "home";   // la última pedida, aunque la transición aún no haya pintado
     const baseNavigate = navigateTo;
     navigateTo = view => {
-      const changed = view !== currentView;
-      baseNavigate(view);
-      if (changed) [...document.getElementById(`view-${view}`).children].forEach((el, i) => rise(el, i * 60));
+      const direction = Math.sign(VIEWS.indexOf(view) - VIEWS.indexOf(wantedView));
+      wantedView = view;
+      const swap = () => { switching = true; baseNavigate(view); switching = false; syncMenu(); };
+
+      if (!direction) return swap();
+      if (!document.startViewTransition) {   // navegadores antiguos: fundido simple
+        swap();
+        document.getElementById(`view-${view}`).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+        return;
+      }
+      const root = document.documentElement.style;
+      root.setProperty("--shift", calm() ? "0px" : `${direction * 24}px`);   // movimiento reducido: solo fundido
+      root.setProperty("--from-y", `${-scrollY}px`);
+      root.setProperty("--clip-top", `${document.querySelector("header").offsetHeight}px`);
+      root.setProperty("--clip-end", getComputedStyle(menu).position === "fixed" ? `${menu.getBoundingClientRect().top}px` : "200vh");
+      document.startViewTransition(swap).ready.catch(() => {});   // se omite si hay clics seguidos
     };
 
     // Teclado: 1, 2, 3 eligen opción
@@ -1312,6 +1325,43 @@ body{overflow-x:clip}
       if (currentView !== "minigames" || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
       document.querySelectorAll("#game-stage .options button")[Number(e.key) - 1]?.click();
     });
+
+    /* Mini test de la teoría (no cuenta para el progreso). La primera opción es la correcta; se barajan al pintar. */
+    const QUIZ = [
+      ["When do we usually use the passive voice?", ["When the action or result matters more than who does it", "When we want to stress who does the action", "Only when we talk about the future"], "The passive puts the focus on the action or the result."],
+      ["How is the passive voice formed?", ["“to be” + past participle", "“to have” + past participle", "“to be” + verb ending in -ing"], "For example: is eaten, was written."],
+      ["Which forms of “be” do we use in the present passive?", ["am / is / are", "was / were", "do / does"], "Was and were are for the past passive; do and does are not used in the passive."],
+      ["Which sentence is a correct past passive negative?", ["The email wasn't sent.", "The email didn't sent.", "The email wasn't send."], "Use wasn't or weren't + past participle (sent)."],
+      ["When do we add “by + agent”?", ["Only when naming who did it adds useful information", "In every passive sentence", "Never"], "The agent is often left out when it is unknown, obvious or unimportant."],
+      ["In “Tom writes the report”, what becomes the subject of the passive sentence?", ["The report", "Tom", "Writes"], "The object of the active sentence moves to the subject position: The report is written by Tom."]
+    ];
+    let quizOrder = [], quizPicks = [];
+
+    function renderQuiz() {
+      document.getElementById("quiz-box").innerHTML = QUIZ.map(([q, options, why], n) => {
+        const picked = quizPicks[n], done = picked !== undefined;
+        return `<fieldset><legend>${n + 1}. ${q}</legend>
+          ${quizOrder[n].map(i => `<button type="button" id="q${n}-${i}" onclick="answerQuiz(${n}, ${i})" aria-disabled="${done}"
+            class="choice ${!done ? "" : i === 0 ? "right" : i === picked ? "wrong" : "dim"}">${options[i]}</button>`).join("")}
+          ${done ? `<p class="explain"><strong>${picked === 0 ? "Correct." : "Not quite."}</strong> ${why}</p>` : ""}</fieldset>`;
+      }).join("");
+      const answered = quizPicks.filter(x => x !== undefined).length;
+      document.getElementById("quiz-score").textContent = answered === QUIZ.length
+        ? `You got ${quizPicks.filter(x => x === 0).length} out of ${QUIZ.length}.`
+        : `${answered} of ${QUIZ.length} answered.`;
+    }
+    function answerQuiz(n, i) {
+      if (quizPicks[n] !== undefined) return;
+      quizPicks[n] = i;
+      renderQuiz();
+      document.getElementById(`q${n}-${i}`).focus({ preventScroll: true });
+    }
+    function resetQuiz() {
+      quizOrder = QUIZ.map(q => shuffleArray([0, 1, 2]));
+      quizPicks = [];
+      renderQuiz();
+    }
+    document.addEventListener("DOMContentLoaded", resetQuiz);
 
     document.addEventListener("DOMContentLoaded", initApp);
     document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("#view-home .hero > *").forEach((el, i) => rise(el, i * 80)));
