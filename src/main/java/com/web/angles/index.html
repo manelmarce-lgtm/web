@@ -58,10 +58,10 @@ main.wrap{flex:1;padding-top:1.5rem;padding-bottom:5rem}
 .block{margin-top:5rem}.block>h2{margin-bottom:1.5rem}
 .modes{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
 .modes button{grid-column:span 2;display:flex;flex-direction:column;gap:.6rem;text-align:left;border-radius:1.5rem;padding:1.75rem;min-height:13rem;transition:transform 180ms var(--out)}
-.modes button:nth-child(1){grid-column:span 4;background:var(--ink);color:#fff}
-.modes button:nth-child(2){background:var(--tomato)}
-.modes button:nth-child(3){background:var(--sun)}
-.modes button:nth-child(4){grid-column:span 4;background:var(--wash)}
+.modes button:nth-child(2){grid-column:span 4;background:var(--ink);color:#fff}
+.modes button:nth-child(3){background:var(--tomato)}
+.modes button:nth-child(4){background:var(--sun)}
+.modes button:nth-child(5){grid-column:span 4;background:var(--wash)}
 .modes strong{font:400 clamp(1.8rem,3vw,2.5rem)/1.1 var(--display)}
 .modes span:last-child{margin-top:auto;font-weight:700}
 @media(hover:hover){.modes button:hover{transform:translateY(-4px)}}
@@ -138,6 +138,31 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
  .block{margin-top:3.5rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* v3: profundidad, movimiento y nuevos controles */
+body{overflow-x:clip}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#4a62ff 0%,transparent 55%),var(--blue)}
+.hero>*{position:relative}
+.hero::after{content:"be + V3";position:absolute;right:-.5rem;top:1rem;font:400 clamp(4rem,10vw,8rem)/1 var(--display);color:transparent;-webkit-text-stroke:2px #ffffff30;pointer-events:none}@media(max-width:900px){.hero::after{display:none}}
+.hero h1,.hero .lead,.hero .actions{position:relative;z-index:1}
+.w{box-shadow:0 .14em 0 #0b0f5c66}.w.by{box-shadow:none}
+.samples{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.samples button{color:#fff;border:2px solid #ffffff55;border-radius:99px;padding:.3rem 1rem;font-weight:500}
+.samples button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.why{margin-top:1rem;color:#e4e7ff;min-height:3.2em;max-width:44rem}
+.modes .wide{grid-column:1/-1;background:var(--blue);color:#fff;min-height:10rem}
+.streak{background:var(--sun);border-radius:99px;padding:.15rem .9rem;font-weight:700}
+.clues{margin-top:1.25rem;display:grid;gap:.5rem;justify-items:start}
+.clue{background:#fff;border:2px dashed var(--blue);border-radius:1rem;padding:.6rem 1rem}
+.slot,.bank{display:flex;flex-wrap:wrap;gap:.5rem;min-height:3.6rem;align-content:flex-start}
+.slot{border-bottom:3px solid var(--ink);padding-bottom:.75rem;margin-bottom:1.25rem}
+.tile{background:#fff;border-radius:.7rem;padding:.55rem .95rem;font-weight:700;box-shadow:0 4px 0 #c3c7ee;touch-action:manipulation;transition:transform 140ms var(--out),box-shadow 140ms}
+.tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #c3c7ee}
+.slot .tile{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--ink)}
+.keys{color:var(--soft);font-size:.9rem;margin-top:1rem}
+@media(hover:hover){.choice:hover:not(:disabled),.tile:hover:not(:disabled){transform:translateY(-2px)}.btn:hover:not(:disabled){transform:translateY(-2px)}}
+@media(hover:none){.keys{display:none}}
+.bar i{transition:width 400ms var(--out)}
+.spark{position:fixed;z-index:20;width:.7rem;height:.7rem;border-radius:.2rem;pointer-events:none}@media(max-width:900px){.hero::after{display:none}}
 </style>
 </head>
 <body>
@@ -161,9 +186,15 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
         <button class="btn ghost" onclick="navigateTo('minigames')">Practise now</button>
       </div>
       <div class="flip">
+        <div class="samples" role="group" aria-label="Example sentence">
+          <button type="button" aria-pressed="true" onclick="showSample(0)">Present</button>
+          <button type="button" aria-pressed="false" onclick="showSample(1)">Past</button>
+          <button type="button" aria-pressed="false" onclick="showSample(2)">Negative</button>
+        </div>
         <p class="words" id="flip-words" aria-live="polite">
           <span class="w s" data-w="s">David</span><span class="w v" data-w="v">designs</span><span class="w o" data-w="o">the interface</span>
         </p>
+        <p class="why" id="flip-why">Press Passive and watch where each part goes.</p>
         <div class="flipbar">
           <div class="toggle" role="group" aria-label="Sentence voice">
             <button type="button" id="voice-active" aria-pressed="true" onclick="setVoice(false)">Active</button>
@@ -177,6 +208,7 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
     <div class="block">
       <h2>Ways to practise</h2>
       <div class="modes">
+        <button class="wide" onclick="startGameFromHome('build')"><strong>Sentence Builder</strong><span>Put the words in order to make the passive sentence. A good place to start.</span><span>14 sentences</span></button>
         <button onclick="startGameFromHome('detective')"><strong>Passive Detective</strong><span>Identify the tense and the sentence pattern.</span><span>14 sentences</span></button>
         <button onclick="startGameFromHome('transformation')"><strong>Active to Passive</strong><span>Rewrite active sentences in the passive.</span><span>5 sentences</span></button>
         <button onclick="startGameFromHome('form')"><strong>Passive Form</strong><span>Choose the right form, including negatives and questions.</span><span>9 sentences</span></button>
@@ -209,17 +241,20 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
   <section id="view-minigames" class="view-section hidden">
     <h1>Practice</h1>
     <div class="modebar">
+      <button class="mode-btn" id="mode-btn-build" onclick="setModeFilter('build')">Sentence Builder</button>
       <button class="mode-btn" id="mode-btn-detective" onclick="setModeFilter('detective')">Passive Detective</button>
       <button class="mode-btn" id="mode-btn-transformation" onclick="setModeFilter('transformation')">Active to Passive</button>
       <button class="mode-btn" id="mode-btn-form" onclick="setModeFilter('form')">Passive Form</button>
       <button class="mode-btn" id="mode-btn-random" onclick="setModeFilter('random')">Random Mix</button>
     </div>
     <div class="scoreline">
+      <span class="streak hidden" id="game-streak" role="status"></span>
       <span>Score: <strong id="game-live-score">0</strong></span>
       <span>Answered: <strong id="game-live-answered">0</strong></span>
       <button class="link" onclick="restartCurrentSession()">Restart session</button>
     </div>
     <div id="game-stage"></div>
+    <p class="keys">Keyboard: press 1, 2 or 3 to choose an option, then Enter to continue.</p>
   </section>
 
   <section id="view-progress" class="view-section hidden">
@@ -603,7 +638,7 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
     }
 
     function getItemsForMode(mode) {
-      if (mode === "random" || mode === "detective") return shuffleArray(APP_CONTENT.items);
+      if (mode === "random" || mode === "detective" || mode === "build") return shuffleArray(APP_CONTENT.items);
       if (mode === "review") {
         return APP_CONTENT.items.filter(item => progressState.mistakes.some(m => m.itemId === item.id));
       }
@@ -769,6 +804,7 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
         <div class="bar"><i style="width:${pct}%"></i></div>
         ${modeFilter === "detective"
             ? renderDetectiveControls(item)
+            : modeFilter === "build" ? renderBuildControls(item)
             : (item.category === "transformation" ? renderTransformationControls(item) : renderChoiceControls(item))}
         ${sessionState.answeredCurrent ? renderFeedbackPanel(item) : ""}`;
     }
@@ -912,10 +948,10 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
       return `
         <div class="feedback ${sessionState.isCorrect ? "ok" : "no"}" role="status">
           <h3>${sessionState.isCorrect ? "Correct" : "Not quite"}</h3>
-          ${!sessionState.isCorrect && item.category === "transformation" && modeFilter !== "detective" ? `<p>Your answer: ${escapeHTML(sessionState.userAnswer)}</p><p><strong>${sessionState.hint}</strong></p>` : ""}
+          ${!sessionState.isCorrect && item.category === "transformation" && modeFilter !== "detective" && modeFilter !== "build" ? `<p>Your answer: ${escapeHTML(sessionState.userAnswer)}</p><p><strong>${sessionState.hint}</strong></p>` : ""}
           <dl>
             ${modeFilter === "detective" ? `<dt>Answer</dt><dd>${TENSE_META[item.tense].label}: ${sessionState.detectiveCorrectPattern}</dd>` : ""}
-            ${item.category === "transformation" && modeFilter !== "detective" ? `<dt>Model answer</dt><dd>${item.targetPassive}</dd>` : ""}
+            ${modeFilter === "build" || (item.category === "transformation" && modeFilter !== "detective") ? `<dt>Model answer</dt><dd>${getDetectiveSentence(item)}</dd>` : ""}
             <dt>Verb form: ${item.correctVerbForm}</dt><dd>${item.verbFormFeedbackSlot}</dd>
             <dt>Why the passive works here</dt><dd>${item.suitabilityFeedbackSlot}</dd>
           </dl>
@@ -995,6 +1031,7 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
       if (sessionState.index + 1 < sessionState.items.length) {
         sessionState.index++;
         sessionState.order = null;
+        sessionState.buildFor = null;
         sessionState.answeredCurrent = false;
         sessionState.isCorrect = false;
         sessionState.userAnswer = "";
@@ -1112,8 +1149,11 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
       const before = parts.map(e => e.getBoundingClientRect());
       box.querySelectorAll(".by").forEach(e => e.remove());
       const [s, v, o] = parts;
-      v.textContent = passive ? "is designed" : "designs";
-      o.textContent = passive ? "The interface" : "the interface";
+      const data = SAMPLES[sample];
+      passiveShown = passive;
+      v.textContent = data.v[passive ? 1 : 0];
+      document.getElementById("flip-why").textContent = passive ? data.why : "Press Passive and watch where each part goes.";
+      o.textContent = data.o[passive ? 1 : 0];
       if (passive) {
         const by = Object.assign(document.createElement("span"), { className: "w by", textContent: "by" });
         box.append(o, v, by, s);
@@ -1128,7 +1168,153 @@ dialog::backdrop{background:rgba(22,18,58,.65)}
       });
     }
 
+    /* =======================================================================
+       9. FRASES DE PORTADA, CONSTRUCTOR, PISTAS, RACHA Y MOVIMIENTO
+       ======================================================================= */
+    const SAMPLES = [
+      { s: "David", v: ["designs", "is designed"], o: ["the interface", "The interface"], why: "Present: the verb becomes am / is / are + past participle." },
+      { s: "Anna", v: ["wrote", "was written"], o: ["the report", "The report"], why: "Past: the verb becomes was / were + past participle." },
+      { s: "Tom", v: ["doesn't check", "aren't checked"], o: ["the files", "The files"], why: "Negative: “not” stays with “be”, and “be” agrees with the new subject (the files are)." }
+    ];
+    let sample = 0, passiveShown = false;
+    const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const move = (el, frames, opts) => { if (el && !calm()) el.animate(frames, { duration: 350, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards", ...opts }); };
+    const rise = (el, delay = 0) => move(el, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { delay });
+
+    function showSample(i) {
+      sample = i;
+      document.querySelectorAll(".samples button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+      document.querySelector('#flip-words [data-w="s"]').textContent = SAMPLES[i].s;
+      setVoice(false);
+      document.querySelectorAll("#flip-words .w").forEach((el, n) => rise(el, n * 60));
+    }
+
+    function burst() {
+      if (calm()) return;
+      const box = document.getElementById("game-stage").getBoundingClientRect();
+      for (let i = 0; i < 24; i++) {
+        const bit = Object.assign(document.createElement("i"), { className: "spark" });
+        bit.style.cssText = `left:${box.x + box.width / 2}px;top:${Math.max(box.y, 0) + 90}px;background:var(${["--blue", "--tomato", "--sun"][i % 3]})`;
+        document.body.append(bit);
+        const x = (Math.random() - .5) * 360, y = Math.random() * 180 - 60;
+        bit.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${x}px, ${y}px) rotate(${x}deg)`, opacity: 0 }],
+          { duration: 700, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }).onfinish = () => bit.remove();
+      }
+    }
+
+    // Constructor de frases: usa la frase pasiva completa de cada uno de los 14 ejercicios
+    const words = item => getDetectiveSentence(item).replace(/[.?]$/, "").split(" ");
+
+    function renderBuildControls(item) {
+      if (sessionState.buildFor !== item.id) {
+        sessionState.buildFor = item.id;
+        sessionState.bank = shuffleArray(words(item).map((_, i) => i));
+        sessionState.picked = [];
+      }
+      const all = words(item), done = sessionState.answeredCurrent;
+      const tile = i => `<button type="button" class="tile" data-i="${i}" onclick="moveTile(${i})" ${done ? "disabled" : ""}>${all[i]}</button>`;
+      return `
+        <p class="sentence">${item.category === "transformation" ? item.activeSentence : item.promptSentence}</p>
+        <p><strong>Build the passive sentence.</strong> Tap the words in order.</p>
+        <div class="slot" aria-label="Your sentence">${sessionState.picked.map(tile).join("")}</div>
+        <div class="bank" aria-label="Words to use">${sessionState.bank.filter(i => !sessionState.picked.includes(i)).map(tile).join("")}</div>
+        ${done ? "" : `<div class="actions end"><button type="button" class="btn" onclick="submitBuild()" ${sessionState.picked.length === all.length ? "" : "disabled"}>Check answer</button></div>`}`;
+    }
+
+    function moveTile(i) {
+      if (sessionState.answeredCurrent) return;
+      const find = () => document.querySelector(`.tile[data-i="${i}"]`);
+      const from = find().getBoundingClientRect();
+      const p = sessionState.picked;
+      p.includes(i) ? p.splice(p.indexOf(i), 1) : p.push(i);
+      renderGameStage();
+      const el = find(), to = el.getBoundingClientRect();
+      move(el, [{ transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` }, { transform: "none" }], { duration: 260 });
+      el.focus({ preventScroll: true });
+    }
+
+    function submitBuild() {
+      const item = sessionState.items[sessionState.index];
+      if (sessionState.answeredCurrent || sessionState.picked.length !== words(item).length) return;
+      const text = sessionState.picked.map(i => words(item)[i]).join(" ");
+      const ok = [getDetectiveSentence(item), ...(item.alternatives || [])].some(t => normalizeForComparison(t) === normalizeForComparison(text));
+      Object.assign(sessionState, { answeredCurrent: true, isCorrect: ok, userAnswer: text });
+      recordItemResult(item, ok, text);
+      renderGameStage();
+    }
+
+    // Pistas en dos pasos
+    function cluesFor(item) {
+      const be = item.tense === "present" ? "am, is or are" : "was or were";
+      const start = modeFilter === "build"
+        ? `The sentence starts with “${words(item).slice(0, 2).join(" ")}”.`
+        : `The answer starts with “${item.correctVerbForm.slice(0, 4).trim()}”.`;
+      return [`This is the ${item.tense} passive: ${be} + past participle. Is the subject singular or plural?`, start];
+    }
+    function showClue() {
+      sessionState.clues = (sessionState.clues || 0) + 1;
+      renderGameStage();
+      rise(document.querySelector(".clue:last-of-type"));
+    }
+
+    // Envoltorios: añaden pistas, racha y movimiento sin tocar el motor de ejercicios
+    const baseRecord = recordItemResult;
+    recordItemResult = (item, ok, text) => {
+      sessionState.streak = ok ? (sessionState.streak || 0) + 1 : 0;
+      baseRecord(item, ok, text);
+    };
+
+    const baseRender = renderGameStage;
+    let shown = {};
+    renderGameStage = () => {
+      baseRender();
+      const stage = document.getElementById("game-stage");
+      const item = sessionState.items[sessionState.index];
+      const streak = document.getElementById("game-streak");
+      streak.textContent = `${sessionState.streak || 0} in a row`;
+      streak.classList.toggle("hidden", (sessionState.streak || 0) < 2);
+      const newItem = shown.session !== sessionState.items || shown.index !== sessionState.index || shown.done !== sessionState.finished;
+      if (newItem) sessionState.clues = 0;
+      const justAnswered = !newItem && sessionState.answeredCurrent && !shown.answered;
+      shown = { session: sessionState.items, index: sessionState.index, done: sessionState.finished, answered: sessionState.answeredCurrent };
+
+      if (item && !sessionState.finished && !sessionState.answeredCurrent && modeFilter !== "detective") {
+        const n = sessionState.clues || 0;
+        stage.insertAdjacentHTML("beforeend", `<div class="clues" aria-live="polite">
+          ${cluesFor(item).slice(0, n).map(c => `<p class="clue">${c}</p>`).join("")}
+          ${n < 2 ? `<button type="button" class="link" onclick="showClue()">${n ? "Another clue" : "Give me a clue"}</button>` : ""}</div>`);
+      }
+      if (newItem) {
+        [...stage.children].forEach((el, i) => rise(el, i * 50));
+        if (sessionState.finished && sessionState.score > 0) burst();
+      }
+      if (justAnswered) {
+        rise(stage.querySelector(".feedback"));
+        if (sessionState.isCorrect) {
+          move(stage.querySelector(".choice.right, .slot, .sentence"), [{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }]);
+          burst();
+        } else {
+          move(stage.querySelector(".choice.wrong, .slot, .answer, .two"), [0, -9, 8, -5, 3, 0].map(x => ({ transform: `translateX(${x}px)` })), { easing: "linear" });
+        }
+        setTimeout(() => stage.querySelector(".feedback .btn")?.focus({ preventScroll: true }), 0);
+      }
+    };
+
+    const baseNavigate = navigateTo;
+    navigateTo = view => {
+      const changed = view !== currentView;
+      baseNavigate(view);
+      if (changed) [...document.getElementById(`view-${view}`).children].forEach((el, i) => rise(el, i * 60));
+    };
+
+    // Teclado: 1, 2, 3 eligen opción
+    document.addEventListener("keydown", e => {
+      if (currentView !== "minigames" || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+      document.querySelectorAll("#game-stage .options button")[Number(e.key) - 1]?.click();
+    });
+
     document.addEventListener("DOMContentLoaded", initApp);
+    document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("#view-home .hero > *").forEach((el, i) => rise(el, i * 80)));
   </script>
 </body>
 </html>
