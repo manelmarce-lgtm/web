@@ -70,7 +70,7 @@ mark{background:var(--sun);color:var(--ink);padding:0 .2em;border-radius:.2em}
 .lesson h3{margin:1.75rem 0 .75rem}
 .examples{list-style:none;display:grid;gap:.75rem}
 .examples li{border:2px solid var(--ink);border-radius:1.1rem;overflow:hidden}
-.examples span,.examples strong{display:block;padding:.7rem 1.1rem}
+.examples span,.examples strong{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem 1.1rem}
 .lesson .examples strong{background:var(--blue);color:#fff}
 /* ejercicios */
 .modebar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
@@ -176,3 +176,11 @@ nav.has-lens .nav-btn[aria-current]{background:transparent;color:inherit}
 ::view-transition-new(page){mix-blend-mode:normal;animation:page-in 220ms var(--out) 40ms both}
 @keyframes page-out{from{opacity:1;translate:0 var(--from-y,0)}to{opacity:0;translate:calc(var(--shift,0px) / -2) var(--from-y,0)}}
 @keyframes page-in{from{opacity:0;translate:var(--shift,0px) 0}to{opacity:1;translate:0 0}}
+
+/* Botón de audio */
+.say{flex:none;display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:99px;border:2px solid currentColor;color:inherit;opacity:.8;transition:transform 150ms var(--ease,ease-out),opacity 150ms,background-color 150ms}
+.say:hover{opacity:1;background:#00000014}
+.say:active{transform:scale(.94)}
+.say.on{opacity:1;background:#00000022}
+.flip .say{color:#fff}
+.no-tts .say{display:none}

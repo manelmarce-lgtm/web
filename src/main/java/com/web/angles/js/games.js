@@ -208,7 +208,7 @@ function renderFeedbackPanel(item) {
         <dt>Why the passive works here</dt><dd>${item.suitabilityFeedbackSlot}</dd>
       </dl>
       <div class="actions between">
-        <button type="button" class="link" onclick="toggleRulePanel('${panelId}')">Check the rule</button>
+        <span class="actions" style="margin:0">${sayButton("data-say", getDetectiveSentence(item), "Listen to the sentence")}<button type="button" class="link" onclick="toggleRulePanel('${panelId}')">Check the rule</button></span>
         <button type="button" class="btn" onclick="nextSessionItem()">${isLast ? "Finish session" : "Next sentence"}</button>
       </div>
       ${getRuleCheckHTML(item, panelId)}

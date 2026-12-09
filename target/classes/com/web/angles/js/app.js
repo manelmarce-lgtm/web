@@ -65,5 +65,5 @@ function renderLearnView() {
     `<li><button type="button" onclick="document.getElementById('lesson-${i}').scrollIntoView()">${title(s)}</button></li>`).join("")
     + `<li><button type="button" onclick="document.getElementById('quiz-title').scrollIntoView()">Check the theory</button></li>`;
   document.getElementById("learn-sections-container").innerHTML = APP_CONTENT.learnSections.map((s, i) =>
-    `<article class="lesson" id="lesson-${i}"><h2>${title(s)}</h2><div>${s.text}</div><h3>Examples</h3><ul class="examples">${s.examples.map(([a, p]) => `<li><span>Active: ${a}</span><strong>Passive: ${p}</strong></li>`).join("")}</ul></article>`).join("");
+    `<article class="lesson" id="lesson-${i}"><h2>${title(s)}</h2><div>${s.text}</div><h3>Examples</h3><ul class="examples">${s.examples.map(([a, p]) => `<li><span>Active: ${a}${sayButton("data-say", a)}</span><strong>Passive: ${p}${sayButton("data-say", p)}</strong></li>`).join("")}</ul></article>`).join("");
 }
