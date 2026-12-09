@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Passive Voice Practice App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <button class="brand" onclick="navigateTo('home')" id="nav-app-title">Passive Voice Practice App</button>
+  <nav aria-label="Main navigation">
+    <button class="nav-btn" id="nav-btn-home" onclick="navigateTo('home')">Home</button>
+    <button class="nav-btn" id="nav-btn-learn" onclick="navigateTo('learn')">Learn</button>
+    <button class="nav-btn" id="nav-btn-minigames" onclick="navigateTo('minigames')">Practice</button>
+    <button class="nav-btn" id="nav-btn-progress" onclick="navigateTo('progress')">Progress<span id="nav-mistake-badge" class="nav-badge hidden">0</span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="view-home" class="view-section">
+    <div class="hero">
+      <h1>Flip the sentence</h1>
+      <p class="lead">That is the English passive voice. See how it works, then practise with 14 sentences and instant feedback.</p>
+      <div class="actions">
+        <button class="btn" onclick="navigateTo('learn')">Start learning</button>
+        <button class="btn ghost" onclick="navigateTo('minigames')">Practise now</button>
+      </div>
+      <div class="flip">
+        <div class="samples" role="group" aria-label="Example sentence">
+          <button type="button" aria-pressed="true" onclick="showSample(0)">Present</button>
+          <button type="button" aria-pressed="false" onclick="showSample(1)">Past</button>
+          <button type="button" aria-pressed="false" onclick="showSample(2)">Negative</button>
+        </div>
+        <p class="words" id="flip-words" aria-live="polite">
+          <span class="w s" data-w="s">David</span><span class="w v" data-w="v">designs</span><span class="w o" data-w="o">the interface</span>
+        </p>
+        <p class="why" id="flip-why">Press Passive and watch where each part goes.</p>
+        <div class="flipbar">
+          <div class="toggle" role="group" aria-label="Sentence voice">
+            <button type="button" id="voice-active" aria-pressed="true" onclick="setVoice(false)">Active</button>
+            <button type="button" id="voice-passive" aria-pressed="false" onclick="setVoice(true)">Passive</button>
+          </div>
+          <button type="button" class="say" data-say-from="#flip-words" aria-label="Listen" title="Listen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+          <div class="key"><span style="--c:var(--sun)">Who does it</span><span style="--c:var(--tomato)">Verb</span><span style="--c:#fff">What receives it</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Ways to practise</h2>
+      <div class="modes">
+        <button onclick="startGameFromHome('detective')"><strong>Passive Detective</strong><span>Identify the tense and the sentence pattern.</span><span>14 sentences</span></button>
+        <button onclick="startGameFromHome('transformation')"><strong>Active to Passive</strong><span>Put the words in order to turn active sentences into the passive.</span><span>5 sentences</span></button>
+        <button onclick="startGameFromHome('form')"><strong>Passive Form</strong><span>Choose the right form, including negatives and questions.</span><span>9 sentences</span></button>
+        <button onclick="startGameFromHome('random')"><strong>Random Mix</strong><span>Sentence building and form exercises in random order.</span><span>14 sentences</span></button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Your progress so far</h2>
+      <div class="stats">
+        <div><b id="home-stat-correct">0</b><span>correct of <span id="home-stat-attempts">0</span> answered</span></div>
+        <div><b id="home-stat-mastered">0</b><span>of 14 sentences completed</span></div>
+        <div><b id="home-stat-mistakes">0</b><span>mistakes to review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-learn" class="view-section hidden">
+    <h1>Learn</h1>
+    <p class="lead">Five short guides to read before you practise.</p>
+    <div class="learn">
+      <ol class="toc" id="learn-index"></ol>
+      <div>
+        <div id="learn-sections-container"></div>
+        <section class="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Check the theory</h2>
+          <p>Six quick questions about the guides above. You get an explanation after each answer.</p>
+          <div id="quiz-box"></div>
+          <p role="status" id="quiz-score"></p>
+          <button type="button" class="link" onclick="resetQuiz()">Start the test again</button>
+        </section>
+        <button class="btn" onclick="navigateTo('minigames')">Practise now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-minigames" class="view-section hidden">
+    <h1>Practice</h1>
+    <div class="modebar">
+      <button class="mode-btn" id="mode-btn-detective" onclick="setModeFilter('detective')">Passive Detective</button>
+      <button class="mode-btn" id="mode-btn-transformation" onclick="setModeFilter('transformation')">Active to Passive</button>
+      <button class="mode-btn" id="mode-btn-form" onclick="setModeFilter('form')">Passive Form</button>
+      <button class="mode-btn" id="mode-btn-random" onclick="setModeFilter('random')">Random Mix</button>
+    </div>
+    <div class="scoreline">
+      <span class="streak hidden" id="game-streak" role="status"></span>
+      <span>Score: <strong id="game-live-score">0</strong></span>
+      <span>Answered: <strong id="game-live-answered">0</strong></span>
+      <button class="link" onclick="restartCurrentSession()">Restart session</button>
+    </div>
+    <div id="game-stage"></div>
+    <p class="keys">Keyboard: press 1, 2 or 3 to choose an option, then Enter to continue.</p>
+  </section>
+
+  <section id="view-progress" class="view-section hidden">
+    <h1>Progress</h1>
+    <p class="lead">Saved in this browser. No account needed.</p>
+    <div class="block">
+      <div class="stats">
+        <div><b id="prog-correct">0</b><span>correct</span></div>
+        <div><b id="prog-attempts">0</b><span>answered</span></div>
+        <div><b id="prog-accuracy">0%</b><span>accuracy</span></div>
+      </div>
+      <div class="bar"><i id="prog-overall-bar" style="width:0"></i></div>
+      <p><span id="prog-completed-count">0</span> of 14 sentences completed</p>
+    </div>
+    <div class="block"><h2>By tense</h2><div id="prog-tense-grid"></div></div>
+    <div class="block"><h2>By exercise type</h2><div id="prog-category-grid"></div></div>
+    <div class="block">
+      <h2>Mistakes to review (<span id="prog-missed-count">0</span>)</h2>
+      <button id="btn-review" class="btn hidden" onclick="startGameFromHome('review')">Practise my mistakes</button>
+      <div id="mistakes-list-container"></div>
+      <button id="btn-clear-mistakes" class="link hidden" onclick="clearAllMistakes()">Clear all mistakes</button>
+    </div>
+    <div class="actions"><button class="btn ghost" onclick="openResetModal()">Reset all progress</button></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span id="footer-title">Passive Voice Practice App</span><span class="author"><img src="assets/logo.png" width="63" height="36" alt="MMJ">Manel Marce Jimenez</span></div></footer>
+
+<dialog id="reset-modal" aria-labelledby="reset-title">
+  <h3 id="reset-title">Reset all progress?</h3>
+  <p>Your score, completed sentences and saved mistakes will be deleted.</p>
+  <div class="actions end">
+    <button class="btn ghost" onclick="closeResetModal()">Cancel</button>
+    <button class="btn danger" onclick="confirmResetProgress()">Reset progress</button>
+  </div>
+</dialog>
+
+  <script src="js/content.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
